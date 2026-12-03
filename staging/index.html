@@ -1912,7 +1912,7 @@ li.shift:active:not(:has(:is(button,a,label,input,select,summary):active)){box-s
 var SB_URL = 'https://husvyqcfewhgwexhpakw.supabase.co';
 var SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1c3Z5cWNmZXdoZ3dleGhwYWt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwMTA1NjQsImV4cCI6MjEwNzU4NjU2NH0.PnLN8iAcVTiq5QvCCYK9mnUMnLsql-E7gkfgd83WL2I';
 var DOMAIN = 'roots-pa.cornerthree.ai';
-var BUILD = '2.14.3';   // v2.14.3 (Ummehani, Dec 2): PA program board rows assigned to you get a tick box for your own part (same as My tasks). Was 2.14.2: // v2.14.2 (Ummehani, Nov 30): an undated card with no calendar event (Bloom Ops & Planning) takes the department in its name, so it shows under Bloom and All departments. Was 2.14.1: // v2.14.1 (Anisha, Nov 17: a weekly repeating task she added did not show on My tasks until Po's next hourly run): saving a repeating task (or changing its who / day, or turning it back on) puts its dated tasks on the lists straight away, same shape + source as Po, so Po skips them; the toast says it is on the list. Was 2.14.0: // v2.14.0 (Anisha, Nov 16 9:38am): My tasks search bar ("search any current or past tasks": every week, done and open, title / note / program / project, results grouped by week newest first). Was 2.13.0: // v2.13.0 (Anisha, Nov 11 4:34pm): My tasks Today / This week switch (Today first) and moving a task to the week you're in (open-task sheet week switch + "Move N open tasks to this week" on a past week). Was 2.12.2: // v2.12.2: Anisha Nov 3 7:23pm (task box field order: Task, Note, Program, Project, Who, Day, Watchers, in the Add task sheet and the open-task sheet). Was 2.12.1: // v2.12.1: Anisha Nov 3 4:30pm (My tasks day columns at least 300px wide with a sideways scroll + edge arrows, full titles/notes/program lines, group header names never squeezed). Was 2.12.0: // v2.12.0: Anisha Oct 28 (My tasks keeps overdue tasks under their day with a red icon and a red "N overdue" on the group header, PAs see "N spots left" next to Sign up, the Project list is per person). Was 2.11.1:   // v2.11.1: Calendar month, Mine: when all of the person's sign-ups are before today the empty note and "See N that need a PA" show above the "Show N earlier days" link. Was 2.11.0:   // v2.11.0: Anisha Oct 27 (month +more in place, Common tasks pick list, admin My tasks trimmed, Add task on group headers, done tasks to the bottom). Was 2.10.0:   // v2.9.0: before-go-live items (Oct 23 call: arrival time, watchers for PAs, program lead sign-up, repeating tasks, own password, View as picker). Was 2.8.0: v2.8.0: PA trial feedback (Oct 23 call): week ranges + week dropdown, My tasks by program, sign-up assigns tasks, PA board Mine + folded cards
+var BUILD = '2.14.4';   // v2.14.4 (Ummehani, Dec 3): a program you lead (Grove coordinator) counts as yours on Calendar Mine and PA shifts Mine. Was 2.14.3: // v2.14.3 (Ummehani, Dec 2): PA program board rows assigned to you get a tick box for your own part (same as My tasks). Was 2.14.2: // v2.14.2 (Ummehani, Nov 30): an undated card with no calendar event (Bloom Ops & Planning) takes the department in its name, so it shows under Bloom and All departments. Was 2.14.1: // v2.14.1 (Anisha, Nov 17: a weekly repeating task she added did not show on My tasks until Po's next hourly run): saving a repeating task (or changing its who / day, or turning it back on) puts its dated tasks on the lists straight away, same shape + source as Po, so Po skips them; the toast says it is on the list. Was 2.14.0: // v2.14.0 (Anisha, Nov 16 9:38am): My tasks search bar ("search any current or past tasks": every week, done and open, title / note / program / project, results grouped by week newest first). Was 2.13.0: // v2.13.0 (Anisha, Nov 11 4:34pm): My tasks Today / This week switch (Today first) and moving a task to the week you're in (open-task sheet week switch + "Move N open tasks to this week" on a past week). Was 2.12.2: // v2.12.2: Anisha Nov 3 7:23pm (task box field order: Task, Note, Program, Project, Who, Day, Watchers, in the Add task sheet and the open-task sheet). Was 2.12.1: // v2.12.1: Anisha Nov 3 4:30pm (My tasks day columns at least 300px wide with a sideways scroll + edge arrows, full titles/notes/program lines, group header names never squeezed). Was 2.12.0: // v2.12.0: Anisha Oct 28 (My tasks keeps overdue tasks under their day with a red icon and a red "N overdue" on the group header, PAs see "N spots left" next to Sign up, the Project list is per person). Was 2.11.1:   // v2.11.1: Calendar month, Mine: when all of the person's sign-ups are before today the empty note and "See N that need a PA" show above the "Show N earlier days" link. Was 2.11.0:   // v2.11.0: Anisha Oct 27 (month +more in place, Common tasks pick list, admin My tasks trimmed, Add task on group headers, done tasks to the bottom). Was 2.10.0:   // v2.9.0: before-go-live items (Oct 23 call: arrival time, watchers for PAs, program lead sign-up, repeating tasks, own password, View as picker). Was 2.8.0: v2.8.0: PA trial feedback (Oct 23 call): week ranges + week dropdown, My tasks by program, sign-up assigns tasks, PA board Mine + folded cards
 // was 2.7.2: // v2.7.2: departments are one shared filter (Calendar, Board, PA shifts), never a team; no team chips at sign-in
 // v2.7.1: Calendar filter is one dropdown (departments + Needs a PA); Board tab for PAs/YCs with Take it
 // v2.6.9:   // v2.6.9: Community team shown as "Roots DFW"; a PA/YC calendar opens on her own programs ("Mine"); the picked filter stays in view
@@ -2235,6 +2235,8 @@ function activePeople(){ return Array.from(D.people.values()).filter(function(p)
 function isStaffPerson(p){ return !!(p && p.is_staff); }
 /* v2.6.6: youth coordinators (people.role 'yc') are treated like PAs everywhere except the admin PAs table; listed after the PAs */
 function isYC(p){ return !!(p && !p.is_staff && String(p.role || '').toLowerCase() === 'yc'); }
+/* v2.14.4 (Ummehani Dec 3: Grove coordinators had no events): on a program = signed up as PA or set as its lead (Grove YCs) */
+function onShift(sid, pid){ return !!pid && (D.sp.has(sid + '|' + pid) || D.sl.has(sid + '|' + pid)); }
 function paPeople(){ var a = activePeople().filter(function(p){ return !p.is_staff; }); return a.filter(function(p){ return !isYC(p); }).concat(a.filter(isYC)); }
 function paOnlyPeople(){ return paPeople().filter(function(p){ return !isYC(p); }); }
 function staffPeople(){ return activePeople().filter(function(p){ return p.is_staff; }); }
@@ -6445,13 +6447,13 @@ RENDER.shifts = function(){
   var ahead = month.filter(function(s){ return s.date && s.date >= today && (isCalRow(s) || !s.done); });
   var pastMonth = S.month < monthOf(today);
   var isNow = function(s){ return (isCalRow(s) || !s.done) && (!s.date || s.date >= today); };
-  var isMine = function(s){ return !!me && D.sp.has(s.id + '|' + me); };
+  var isMine = function(s){ return onShift(s.id, me); };
   var cnt = {all: pastMonth ? month.length : month.filter(isNow).length, need: month.filter(function(s){ return needsPA(s, today); }).length,
     mine: me ? (pastMonth ? month.filter(isMine).length : month.filter(function(s){ return isNow(s) && isMine(s); }).length) : null};
   var all = month.filter(function(s){
-    if (who) return D.sp.has(s.id + '|' + who);
+    if (who) return onShift(s.id, who);
     if (seg === 'need') return needsPA(s, today);   // same rule as its count (and the Calendar's Needs a PA filter)
-    if (seg === 'mine') return !!me && D.sp.has(s.id + '|' + me);
+    if (seg === 'mine') return onShift(s.id, me);
     return true;
   });
   var open = all.filter(function(s){ return isCalRow(s) || !s.done; }), done = seg === 'need' ? [] : all.filter(function(s){ return !isCalRow(s) && s.done; });
@@ -7353,7 +7355,7 @@ function paInfo(s){
 function spotsText(n, short){ n = +n || 0; return short ? n + ' left' : n + (n === 1 ? ' spot left' : ' spots left'); }
 function calFilter(s){
   if (S.calDept && deptOf(s) !== S.calDept) return false;
-  var cp = calPerson(); if (cp && !D.sp.has(s.id + '|' + cp)) return false;
+  var cp = calPerson(); if (cp && !onShift(s.id, cp)) return false;
   if (S.calNeed && !needsPA(s)) return false;   // v2.6.4: the PA shifts "Need a PA" rule
   return true;
 }
@@ -7740,7 +7742,7 @@ var TILES_PER_DAY = 3;
 function monthLine(evsMonth, pid){
   var m = S.month, a = m + '-01', z = addDays(addMonths(m, 1) + '-01', -1);
   if (pid){
-    var mine = Array.from(D.shifts.values()).filter(function(s){ return s.date && s.date >= a && s.date <= z && !s.deleted_at && s.cal_status !== 'gone' && D.sp.has(s.id + '|' + pid); });
+    var mine = Array.from(D.shifts.values()).filter(function(s){ return s.date && s.date >= a && s.date <= z && !s.deleted_at && s.cal_status !== 'gone' && onShift(s.id, pid); });
     var n = mine.length, best = 0, bestSat = null;
     for (var d = gridStart(m); d <= z; d = addDays(d, 7)){
       var sat = addDays(d, 5), sun = addDays(d, 6);
