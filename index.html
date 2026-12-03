@@ -686,6 +686,14 @@ a.lname .lt{text-decoration:underline;font-weight:650;word-break:break-word}
   .proj-new button{min-height:44px}
 }
 
+/* v2.14.5: watch a whole program card (card head eye) */
+.ch-row .pw-eye{color:var(--muted,#5b6470)}
+.ch-row .pw-eye[aria-pressed=true]{background:var(--action);color:var(--on-action)}
+.ch-row .pw-eye[aria-pressed=true]:hover{background:var(--action);color:var(--on-action)}
+.pw-via{font-size:13px;margin-left:4px}
+.tchip.is-lk{opacity:.85}
+@media (pointer:coarse),(max-width:767px){.ch-row .pw-eye{min-width:44px;min-height:44px}}
+
 /* ==========================================================================
    v2.2: Roots brand (Roots Brand & Website Design System v3) + Calendar
    ========================================================================== */body{background:var(--bg)}
@@ -1912,7 +1920,7 @@ li.shift:active:not(:has(:is(button,a,label,input,select,summary):active)){box-s
 var SB_URL = 'https://husvyqcfewhgwexhpakw.supabase.co';
 var SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1c3Z5cWNmZXdoZ3dleGhwYWt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwMTA1NjQsImV4cCI6MjEwNzU4NjU2NH0.PnLN8iAcVTiq5QvCCYK9mnUMnLsql-E7gkfgd83WL2I';
 var DOMAIN = 'roots-pa.cornerthree.ai';
-var BUILD = '2.14.4';   // v2.14.4 (Ummehani, Dec 3): a program you lead (Grove coordinator) counts as yours on Calendar Mine and PA shifts Mine. Was 2.14.3: // v2.14.3 (Ummehani, Dec 2): PA program board rows assigned to you get a tick box for your own part (same as My tasks). Was 2.14.2: // v2.14.2 (Ummehani, Nov 30): an undated card with no calendar event (Bloom Ops & Planning) takes the department in its name, so it shows under Bloom and All departments. Was 2.14.1: // v2.14.1 (Anisha, Nov 17: a weekly repeating task she added did not show on My tasks until Po's next hourly run): saving a repeating task (or changing its who / day, or turning it back on) puts its dated tasks on the lists straight away, same shape + source as Po, so Po skips them; the toast says it is on the list. Was 2.14.0: // v2.14.0 (Anisha, Nov 16 9:38am): My tasks search bar ("search any current or past tasks": every week, done and open, title / note / program / project, results grouped by week newest first). Was 2.13.0: // v2.13.0 (Anisha, Nov 11 4:34pm): My tasks Today / This week switch (Today first) and moving a task to the week you're in (open-task sheet week switch + "Move N open tasks to this week" on a past week). Was 2.12.2: // v2.12.2: Anisha Nov 3 7:23pm (task box field order: Task, Note, Program, Project, Who, Day, Watchers, in the Add task sheet and the open-task sheet). Was 2.12.1: // v2.12.1: Anisha Nov 3 4:30pm (My tasks day columns at least 300px wide with a sideways scroll + edge arrows, full titles/notes/program lines, group header names never squeezed). Was 2.12.0: // v2.12.0: Anisha Oct 28 (My tasks keeps overdue tasks under their day with a red icon and a red "N overdue" on the group header, PAs see "N spots left" next to Sign up, the Project list is per person). Was 2.11.1:   // v2.11.1: Calendar month, Mine: when all of the person's sign-ups are before today the empty note and "See N that need a PA" show above the "Show N earlier days" link. Was 2.11.0:   // v2.11.0: Anisha Oct 27 (month +more in place, Common tasks pick list, admin My tasks trimmed, Add task on group headers, done tasks to the bottom). Was 2.10.0:   // v2.9.0: before-go-live items (Oct 23 call: arrival time, watchers for PAs, program lead sign-up, repeating tasks, own password, View as picker). Was 2.8.0: v2.8.0: PA trial feedback (Oct 23 call): week ranges + week dropdown, My tasks by program, sign-up assigns tasks, PA board Mine + folded cards
+var BUILD = '2.14.5';   // v2.14.5 (Ummehani, Dec 3: Nadya watches a whole program card): program_watchers; a task's watchers = its own watchers + the card's program watchers (deduped), so tasks added later by anyone or Po are watched too. Was 2.14.4: // v2.14.4 (Ummehani, Dec 3): a program you lead (Grove coordinator) counts as yours on Calendar Mine and PA shifts Mine. Was 2.14.3: // v2.14.3 (Ummehani, Dec 2): PA program board rows assigned to you get a tick box for your own part (same as My tasks). Was 2.14.2: // v2.14.2 (Ummehani, Nov 30): an undated card with no calendar event (Bloom Ops & Planning) takes the department in its name, so it shows under Bloom and All departments. Was 2.14.1: // v2.14.1 (Anisha, Nov 17: a weekly repeating task she added did not show on My tasks until Po's next hourly run): saving a repeating task (or changing its who / day, or turning it back on) puts its dated tasks on the lists straight away, same shape + source as Po, so Po skips them; the toast says it is on the list. Was 2.14.0: // v2.14.0 (Anisha, Nov 16 9:38am): My tasks search bar ("search any current or past tasks": every week, done and open, title / note / program / project, results grouped by week newest first). Was 2.13.0: // v2.13.0 (Anisha, Nov 11 4:34pm): My tasks Today / This week switch (Today first) and moving a task to the week you're in (open-task sheet week switch + "Move N open tasks to this week" on a past week). Was 2.12.2: // v2.12.2: Anisha Nov 3 7:23pm (task box field order: Task, Note, Program, Project, Who, Day, Watchers, in the Add task sheet and the open-task sheet). Was 2.12.1: // v2.12.1: Anisha Nov 3 4:30pm (My tasks day columns at least 300px wide with a sideways scroll + edge arrows, full titles/notes/program lines, group header names never squeezed). Was 2.12.0: // v2.12.0: Anisha Oct 28 (My tasks keeps overdue tasks under their day with a red icon and a red "N overdue" on the group header, PAs see "N spots left" next to Sign up, the Project list is per person). Was 2.11.1:   // v2.11.1: Calendar month, Mine: when all of the person's sign-ups are before today the empty note and "See N that need a PA" show above the "Show N earlier days" link. Was 2.11.0:   // v2.11.0: Anisha Oct 27 (month +more in place, Common tasks pick list, admin My tasks trimmed, Add task on group headers, done tasks to the bottom). Was 2.10.0:   // v2.9.0: before-go-live items (Oct 23 call: arrival time, watchers for PAs, program lead sign-up, repeating tasks, own password, View as picker). Was 2.8.0: v2.8.0: PA trial feedback (Oct 23 call): week ranges + week dropdown, My tasks by program, sign-up assigns tasks, PA board Mine + folded cards
 // was 2.7.2: // v2.7.2: departments are one shared filter (Calendar, Board, PA shifts), never a team; no team chips at sign-in
 // v2.7.1: Calendar filter is one dropdown (departments + Needs a PA); Board tab for PAs/YCs with Take it
 // v2.6.9:   // v2.6.9: Community team shown as "Roots DFW"; a PA/YC calendar opens on her own programs ("Mine"); the picked filter stays in view
@@ -2166,7 +2174,7 @@ var S = {
 };
 var D = {
   people: new Map(), templates: new Map(), links: new Map(), programs: new Map(), tasks: new Map(),
-  tp: new Map(), notes: new Map(), shifts: new Map(), sp: new Map(), members: new Map(), tw: new Map(), oh: new Map(),
+  tp: new Map(), notes: new Map(), shifts: new Map(), sp: new Map(), members: new Map(), tw: new Map(), pw: new Map(), oh: new Map(),   // v2.14.5: pw = program_watchers
   est: new Map(), pnotes: new Map(),
   sl: new Map(), rep: new Map(),   // v2.9.0: shift_leads (program leads), repeat_tasks (repeating admin tasks)
   projects: new Map(),             // v2.10.0: a team's own project list (Monthly Calendar, Operations...), not per week
@@ -2188,7 +2196,8 @@ var T = {
   pa_notes: {map: function(){ return D.pnotes; }, pk: ['id']},
   shift_leads: {map: function(){ return D.sl; }, pk: ['shift_id', 'person_id']},   // v2.9.0
   repeat_tasks: {map: function(){ return D.rep; }, pk: ['id']},                     // v2.9.0
-  projects: {map: function(){ return D.projects; }, pk: ['id']}                      // v2.10.0
+  projects: {map: function(){ return D.projects; }, pk: ['id']},                     // v2.10.0
+  program_watchers: {map: function(){ return D.pw; }, pk: ['program_id', 'person_id']}   // v2.14.5
 };
 /* Task time estimates: who sees them. 'admins' until Anisha approves them for PAs, then 'everyone'.
    This is the only switch: with it off for a login, estimates aren't loaded, subscribed to or shown. */
@@ -2202,7 +2211,7 @@ function rowFor(table, key){ return T[table].map().get(key); }
 var IX = null;
 function ix(){
   if (IX) return IX;
-  IX = {tasksByProg: new Map(), tpByTask: new Map(), spByShift: new Map(), twByTask: new Map()};
+  IX = {tasksByProg: new Map(), tpByTask: new Map(), spByShift: new Map(), twByTask: new Map(), pwByProg: new Map()};
   D.tasks.forEach(function(t){
     if (t.deleted_at) return;
     var a = IX.tasksByProg.get(t.program_id); if (!a) IX.tasksByProg.set(t.program_id, a = []);
@@ -2212,6 +2221,7 @@ function ix(){
   D.tp.forEach(function(x){ var a = IX.tpByTask.get(x.task_id); if (!a) IX.tpByTask.set(x.task_id, a = []); a.push(x); });
   D.sp.forEach(function(x){ var a = IX.spByShift.get(x.shift_id); if (!a) IX.spByShift.set(x.shift_id, a = []); a.push(x); });
   D.tw.forEach(function(x){ var a = IX.twByTask.get(x.task_id); if (!a) IX.twByTask.set(x.task_id, a = []); a.push(x); });
+  D.pw.forEach(function(x){ var a = IX.pwByProg.get(x.program_id); if (!a) IX.pwByProg.set(x.program_id, a = []); a.push(x); });
   return IX;
 }
 function tasksOf(progId){ return ix().tasksByProg.get(progId) || []; }
@@ -2220,10 +2230,22 @@ function assigneesOf(taskId){
     .sort(function(a, b){ return bySort(D.people.get(a.person_id), D.people.get(b.person_id)); });
 }
 /* people watching a task (they're waiting on it, they don't own it) */
-function watchersOf(taskId){
-  return (ix().twByTask.get(taskId) || []).filter(function(x){ return D.people.has(x.person_id); })
+/* v2.14.5: + whoever watches the task's program card (program_watchers), once per person. A person with her own watcher row stays
+   explicit (no via); someone only on the card comes back as {via: 'program'} with no row of her own, so un-watching the card never
+   touches task rows and tasks added to the card later (by anyone, Po included) are watched with no new rows. */
+function progWatchersOf(progId){
+  return (ix().pwByProg.get(progId) || []).filter(function(x){ return D.people.has(x.person_id); })
     .sort(function(a, b){ return bySort(D.people.get(a.person_id), D.people.get(b.person_id)); });
 }
+function watchesProg(progId, pid){ return !!progId && !!pid && D.pw.has(progId + '|' + pid); }
+function watchersOf(taskId){
+  var own = (ix().twByTask.get(taskId) || []).filter(function(x){ return D.people.has(x.person_id); });
+  var t = D.tasks.get(taskId), seen = new Set(own.map(function(x){ return x.person_id; }));
+  var inh = t ? progWatchersOf(t.program_id).filter(function(x){ if (seen.has(x.person_id)) return false; seen.add(x.person_id); return true; })
+    .map(function(x){ return {task_id: taskId, person_id: x.person_id, team: x.team, via: 'program'}; }) : [];
+  return own.concat(inh).sort(function(a, b){ return bySort(D.people.get(a.person_id), D.people.get(b.person_id)); });
+}
+function isWatchingTask(taskId, pid){ var t = D.tasks.get(taskId); return D.tw.has(taskId + '|' + pid) || (!!t && watchesProg(t.program_id, pid)); }
 function shiftPAs(shiftId){ return (ix().spByShift.get(shiftId) || []).filter(function(x){ return D.people.has(x.person_id); }); }
 function liveAssignees(taskId){ return assigneesOf(taskId).filter(function(x){ return !D.people.get(x.person_id).deleted_at; }); }
 /* someone archived (left the team) never holds a task open or fills a shift (review M1) */
@@ -2845,7 +2867,7 @@ async function loadShared(){
 }
 async function fetchWeek(team, week){
   return Promise.all([
-    sb.from('programs').select('*, tasks(*, task_people(*), task_watchers(*))').eq('team', team).eq('week', week)
+    sb.from('programs').select('*, tasks(*, task_people(*), task_watchers(*)), program_watchers(*)').eq('team', team).eq('week', week)
       .is('deleted_at', null).is('tasks.deleted_at', null),
     sb.from('week_notes').select('*').eq('team', team).eq('week', week)
   ]);
@@ -2862,9 +2884,10 @@ async function loadWeek(quiet){
     if (!quiet){ S.weekError = (res[0].error || res[1].error); }
     replayBuffer(); invalidate('board', 'person', 'notes'); return;
   }
-  var progs = new Map(), tasks = new Map(), tp = new Map(), tw = new Map();
+  var progs = new Map(), tasks = new Map(), tp = new Map(), tw = new Map(), pw = new Map();
   res[0].data.forEach(function(p){
     var ts = p.tasks || []; delete p.tasks; progs.set(p.id, p);
+    (p.program_watchers || []).forEach(function(x){ pw.set(x.program_id + '|' + x.person_id, x); }); delete p.program_watchers;   // v2.14.5
     ts.forEach(function(t){ var xs = t.task_people || [], ws = t.task_watchers || []; delete t.task_people; delete t.task_watchers; tasks.set(t.id, t);
       xs.forEach(function(x){ tp.set(x.task_id + '|' + x.person_id, x); });
       ws.forEach(function(x){ tw.set(x.task_id + '|' + x.person_id, x); }); });
@@ -2874,8 +2897,9 @@ async function loadWeek(quiet){
     mergeScope('tasks', tasks, function(r){ return progs.has(r.program_id) || D.programs.has(r.program_id); });
     mergeScope('task_people', tp, function(r){ return D.tasks.has(r.task_id); });
     mergeScope('task_watchers', tw, function(r){ return D.tasks.has(r.task_id); });
+    mergeScope('program_watchers', pw, function(r){ var pp = D.programs.get(r.program_id); return !pp || pp.week === week; });   // v2.14.5
   } else {
-    D.programs = progs; D.tasks = tasks; D.tp = tp; D.tw = tw;
+    D.programs = progs; D.tasks = tasks; D.tp = tp; D.tw = tw; D.pw = pw;
   }
   res[1].data.forEach(function(n){ var k = n.team + '|' + n.week; if (!isPendingField('week_notes', k, 'notes')) D.notes.set(k, n); });
   S.weekLoaded = week; S.weekError = null; IX = null;
@@ -2980,7 +3004,7 @@ function scheduleResync(){
 /* ==========================================================================
    REALTIME: merge incoming rows; never overwrite a field being edited
    ========================================================================== */
-var RT_TABLES = ['people', 'templates', 'links', 'programs', 'tasks', 'task_people', 'task_watchers', 'week_notes', 'shifts', 'shift_people', 'office_hours', 'shift_leads', 'repeat_tasks', 'projects'];   // v2.9.0: +shift_leads, repeat_tasks; v2.10.0: +projects
+var RT_TABLES = ['people', 'templates', 'links', 'programs', 'tasks', 'task_people', 'task_watchers', 'week_notes', 'shifts', 'shift_people', 'office_hours', 'shift_leads', 'repeat_tasks', 'projects', 'program_watchers'];   // v2.9.0: +shift_leads, repeat_tasks; v2.10.0: +projects; v2.14.5: +program_watchers
 function subscribe(){
   if (S.channel){ try { sb.removeChannel(S.channel); } catch (e){} S.channel = null; }
   if (S.session) try { sb.realtime.setAuth(S.session.access_token); } catch (e){}
@@ -2988,7 +3012,7 @@ function subscribe(){
   (estOn() ? RT_TABLES.concat(['task_estimates']) : RT_TABLES).forEach(function(t){
     ch.on('postgres_changes', {event: '*', schema: 'public', table: t, filter: 'team=eq.' + team}, function(p){ onRemote(t, p); });
   });
-  ['task_people', 'task_watchers', 'shift_people', 'shift_leads'].forEach(function(t){
+  ['task_people', 'task_watchers', 'shift_people', 'shift_leads', 'program_watchers'].forEach(function(t){
     ch.on('postgres_changes', {event: 'DELETE', schema: 'public', table: t}, function(p){ onRemote(t, p); });
   });
   ch.subscribe(function(status){
@@ -3006,7 +3030,7 @@ function subscribe(){
 }
 function onRemote(t, p){
   if (t === 'tasks' || t === 'task_people' || t === 'projects') ptStale(false);   // v2.12.0: the per-person Project list reads again
-  else if (t === 'programs' || t === 'task_watchers') srchStale(false);   // v2.14.0
+  else if (t === 'programs' || t === 'task_watchers' || t === 'program_watchers') srchStale(false);   // v2.14.0; v2.14.5: +program_watchers
   if (S.loading > 0){ S.buffer.push([t, p]); return; }
   var ev = p.eventType, row = ev === 'DELETE' ? p.old : p.new;
   if (!row) return;
@@ -3018,11 +3042,12 @@ function onRemote(t, p){
     return;
   }
   // By person also shows other weeks (next two weeks, Watching): refresh that copy when they change
-  if (PV_TABLES[t] && !(t === 'programs' ? row.week === S.week : t === 'tasks' ? D.programs.has(row.program_id) || D.tasks.has(row.id) : D.tasks.has(row.task_id))) pvStale(true);
+  if (PV_TABLES[t] && !(t === 'programs' ? row.week === S.week : t === 'tasks' ? D.programs.has(row.program_id) || D.tasks.has(row.id) : t === 'program_watchers' ? D.programs.has(row.program_id) : D.tasks.has(row.task_id))) pvStale(true);
   if (t === 'programs' && row.week !== S.week){ if (D.programs.has(row.id)){ D.programs.delete(row.id); IX = null; invalidateFor(t); } return; }
   if (t === 'tasks' && !D.programs.has(row.program_id) && !D.tasks.has(row.id)) return;
   if (t === 'task_people' && !D.tasks.has(row.task_id)) return;
   if (t === 'task_watchers' && !D.tasks.has(row.task_id)) return;
+  if (t === 'program_watchers' && !D.programs.has(row.program_id)) return;   // v2.14.5: another week's card (its side copy was marked stale above)
   if (t === 'shifts' && !S.shiftMonths.has(row.month)){ if (D.shifts.has(row.id)){ D.shifts.delete(row.id); IX = null; invalidateFor(t); } return; }
   if (t === 'office_hours'){ if (row.deleted_at){ if (D.oh.delete(row.id)) invalidateFor(t); return; } if (!S.shiftMonths.has(monthOf(row.date))) return; }
   if (t === 'templates' && row.tasks) row.tasks = normTplTasks(row.tasks);
@@ -3056,7 +3081,7 @@ function mergeRow(t, key, inc){
   return changed;
 }
 function invalidateFor(t){
-  if (t === 'programs' || t === 'tasks' || t === 'task_people' || t === 'task_watchers') invalidate('board', 'person', 'cal', 'pas');
+  if (t === 'programs' || t === 'tasks' || t === 'task_people' || t === 'task_watchers' || t === 'program_watchers') invalidate('board', 'person', 'cal', 'pas');
   else if (t === 'people') invalidate('board', 'person', 'shifts', 'master', 'settings', 'cal', 'pas');
   else if (t === 'templates') invalidate('master', 'board', 'cal');
   else if (t === 'links') invalidate('links');
@@ -3071,7 +3096,7 @@ function invalidateFor(t){
 
 /* My tasks also shows the next two weeks, which may not be the week in memory. Those weeks are
    read into a side copy (read-only), refreshed when a task, program or assignee changes. */
-var PV_TABLES = {programs: 1, tasks: 1, task_people: 1, task_watchers: 1};
+var PV_TABLES = {programs: 1, tasks: 1, task_people: 1, task_watchers: 1, program_watchers: 1};
 var PV = {weeks: new Map(), stale: true, busy: false, team: null};
 function pvReset(){ PV = {weeks: new Map(), stale: true, busy: false, team: null}; }
 var pvT = null;
@@ -3086,7 +3111,7 @@ async function pvLoad(){
   var team = S.team, weeks = pvWeeksNeeded();
   PV.busy = true; PV.stale = false;
   try {
-    var res = await Promise.all(weeks.map(function(w){ return sb.from('programs').select('*, tasks(*, task_people(*), task_watchers(*))').eq('team', team).eq('week', w).is('deleted_at', null); }));
+    var res = await Promise.all(weeks.map(function(w){ return sb.from('programs').select('*, tasks(*, task_people(*), task_watchers(*)), program_watchers(*)').eq('team', team).eq('week', w).is('deleted_at', null); }));
     if (team !== S.team) return;
     var m = new Map();
     res.forEach(function(r, i){ if (!r.error) m.set(weeks[i], r.data || []); });
@@ -3640,6 +3665,7 @@ function watchSheet(id, ret){
     var w = watchersOf(id), ids = w.map(function(x){ return x.person_id; });
     var owners = assigneesOf(id).map(function(x){ return personName(x.person_id); });
     var chips = w.map(function(x){ var per = D.people.get(x.person_id);
+      if (x.via === 'program') return h('span', {class: 'chip su'}, avatar(per), h('span', {class: 'nm', text: per.name}), h('span', {class: 'muted pw-via', text: 'whole program'}));   // v2.14.5
       return h('span', {class: 'chip su'}, avatar(per), h('span', {class: 'nm', text: per.name}),
         h('button', {type: 'button', class: 'icon chip-x', 'data-fk': 'wx:' + id + ':' + per.id, 'aria-label': 'Stop ' + per.name + ' watching', on: {click: function(){ removeWatcher(cur, per.id); draw(); var s2 = $('#wAdd'); if (s2) s2.focus(); }}}, icon('x', 'sm')));
     });
@@ -3652,6 +3678,48 @@ function watchSheet(id, ret){
   }
   draw();
   openSheet({title: 'Watchers on ' + quote(taskLabel(t)), returnTo: ret, refresh: draw, body: holder, focus: '#wAdd',
+    foot: [h('button', {type: 'button', class: 'primary', on: {click: closeSheet}}, 'Done')]});
+}
+/* ---------- v2.14.5 (Ummehani, Dec 3): watch a whole program card ----------
+   One program_watchers row = she watches every task on that card, today's and any added later (by anyone, Po included).
+   Her own task watcher rows are separate and stay when she stops watching the card. Per card only (no template, no carry-over). */
+function watchMe(){ var me = isPaLogin() ? myLoginPerson() : myStaffPerson(); var p = me && D.people.get(me); return p && !p.deleted_at ? me : null; }
+function addProgWatcher(p, pid){
+  var key = p.id + '|' + pid; if (D.pw.has(key) || !D.programs.has(p.id)) return;
+  insertRow('program_watchers', {program_id: p.id, person_id: pid, team: S.team}, progLabel(p));
+  invalidate('board', 'person', 'cal', 'pas');
+  announce((pid === watchMe() ? 'You\u2019re' : personName(pid) + ' is') + ' watching every task on ' + quote(progLabel(p)));
+}
+function removeProgWatcher(p, pid){
+  var key = p.id + '|' + pid; if (!D.pw.has(key)) return;
+  deleteRow('program_watchers', key, progLabel(p));
+  invalidate('board', 'person', 'cal', 'pas');
+  toast((pid === watchMe() ? 'You stopped' : personName(pid) + ' stopped') + ' watching ' + quote(progLabel(p)) + '.', {action: {label: 'Undo', fn: function(){
+    if (!D.pw.has(key) && D.programs.has(p.id)) insertRow('program_watchers', {program_id: p.id, person_id: pid, team: S.team}, progLabel(p)); invalidate('board', 'person', 'cal', 'pas'); refreshSheet();
+  }}});
+}
+function progEye(p){
+  var me = watchMe(); if (!me) return null;
+  var on = watchesProg(p.id, me);
+  return h('button', {type: 'button', class: 'icon pw-eye', 'aria-pressed': on ? 'true' : 'false', 'data-fk': 'pw:' + p.id,
+    'aria-label': 'Watch every task on ' + progLabel(p), title: on ? 'Watching every task on this program' : 'Watch every task on this program',
+    on: {click: function(){ var c = D.programs.get(p.id); if (!c) return; if (watchesProg(c.id, me)) removeProgWatcher(c, me); else addProgWatcher(c, me); refocusMore('pw:' + p.id); }}}, icon('eye'));
+}
+/* the card's Program watchers: "Me" first; admins can add someone else (same picker as a task's Watchers) */
+function progWatchSheet(id, ret){
+  var p = D.programs.get(id); if (!p) return;
+  var holder = h('div', {class: 'stack'}), keep = new Set(), open = false;
+  function draw(){
+    var cur = D.programs.get(id); if (!cur || cur.deleted_at){ holder.replaceChildren(h('p', {class: 'muted', text: 'This program was archived.'})); return; }
+    var me = watchMe(), adm = isAdmin();
+    var pc = peopleChips({id: 'pwPick', label: 'Watching every task', open: open, keep: keep, onOpen: function(v){ open = v; }, none: 'Nobody yet.', me: me,
+      selected: function(){ return progWatchersOf(id).map(function(x){ return x.person_id; }).filter(function(x){ return adm || x === me; }); },
+      toggle: function(x, on){ var c = D.programs.get(id); if (!c || (!adm && x !== me)) return; if (on) addProgWatcher(c, x); else removeProgWatcher(c, x); }});
+    if (!adm){ var more = pc.el.querySelector('.pc-more'); if (more) more.remove(); }
+    holder.replaceChildren(pc.el);
+  }
+  draw();
+  openSheet({title: 'Watchers on ' + quote(progLabel(p)), returnTo: ret, refresh: draw, body: holder,
     foot: [h('button', {type: 'button', class: 'primary', on: {click: closeSheet}}, 'Done')]});
 }
 function setTaskDue(id, v){
@@ -3854,6 +3922,7 @@ function cardMenu(id, btn){
   var tpl = p.template_id ? D.templates.get(p.template_id) : null, flt = !!deptOn();   // v2.7.2: reorder only under All departments
   menuSheet(progLabel(p), [
     {label: 'Date, place and lead', icon: 'clock', fn: function(){ programSheet(id, btn); }},
+    isAdmin() || watchMe() ? {label: progWatchersOf(id).length ? 'Program watchers (' + progWatchersOf(id).map(function(x){ return personName(x.person_id); }).join(', ') + ')' : 'Program watchers', icon: 'eye', fn: function(){ progWatchSheet(id, btn); }} : null,   // v2.14.5
     flt ? null : {label: 'Move up', icon: 'up', disabled: i <= 0, fn: function(){ moveIn('programs', boardPrograms(), id, -1); announce('Moved up'); refocusMore('pm:' + id); }},
     flt ? null : {label: 'Move down', icon: 'down', disabled: i < 0 || i >= list.length - 1, fn: function(){ moveIn('programs', boardPrograms(), id, 1); announce('Moved down'); refocusMore('pm:' + id); }},
     !tasksOf(id).length ? {label: 'Fill tasks from Master', icon: 'plus', fn: function(){
@@ -4008,7 +4077,7 @@ function metaText(p){
 /* ---------- card + task rows ---------- */
 function headSig(p){
   var ts = tasksOf(p.id), dn = ts.filter(taskDone).length;
-  return [p.name, p.date, (p.locations || []).join(','), p.offsite, (p.lead_ids || []).map(personName).join(','), dn, ts.length, todayIso(), pastelFor(p), p.template_id ? flowUrl(D.templates.get(p.template_id)) : '', needN(p), cardDept(p)].join('\u0001');
+  return [progWatchersOf(p.id).map(function(x){ return x.person_id; }).join(','), watchMe(), p.name, p.date, (p.locations || []).join(','), p.offsite, (p.lead_ids || []).map(personName).join(','), dn, ts.length, todayIso(), pastelFor(p), p.template_id ? flowUrl(D.templates.get(p.template_id)) : '', needN(p), cardDept(p)].join('\u0001');
 }
 /* v2.8.0 (Oct 23 call, Item B/C; L65): open tasks on a card with nobody on them, and the card's department colour (same as the calendar) */
 function needN(p){ return tasksOf(p.id).filter(function(t){ return !taskDone(t) && !liveAssignees(t.id).length; }).length; }
@@ -4029,6 +4098,7 @@ function cardHead(p){
          keydown: function(e){ if (e.key === 'Enter' && !composing(e)){ e.preventDefault(); e.target.blur(); } }}});
   var more = h('button', {type: 'button', class: 'icon', 'aria-label': 'More for ' + lbl, 'data-fk': 'pm:' + p.id, on: {click: function(e){ cardMenu(p.id, e.currentTarget); }}}, icon('more'));
   var drag = h('span', {class: 'drag', title: 'Drag to reorder', 'aria-hidden': 'true', 'data-drag': 'card'}, icon('grip'));
+  var eye = progEye(p);   // v2.14.5
   var mt = metaText(p);
   var meta = h('button', {type: 'button', class: 'pmeta' + (mt ? '' : ' empty'), 'data-fk': 'pe:' + p.id,
     'aria-label': (mt ? mt + '. ' : '') + 'Change date, place and lead for ' + lbl, on: {click: function(e){ programSheet(p.id, e.currentTarget); }}},
@@ -4037,7 +4107,7 @@ function cardHead(p){
   var pct = ts.length ? Math.round(dn * 100 / ts.length) : 0;
   var fl = p.template_id ? flowLink(D.templates.get(p.template_id), 'pfl:' + p.id, lbl) : null;
   return h('div', {class: 'card-head'},
-    h('div', {class: 'ch-row'}, drag, name, more),
+    h('div', {class: 'ch-row'}, drag, name, eye, more),
     fl ? h('div', {class: 'flowrow'}, meta, fl) : meta,
     progressEl(ts, dn, needN(p)));
 }
@@ -4892,10 +4962,10 @@ function peopleChips(o){
   var open = !!o.open, keep = o.keep || new Set(o.selected());   // chips you un-tick stay on screen until the sheet closes
   var box = h('fieldset', {class: 'f25 pchips'});
   function chip(p, on, lab){
-    var cid = o.id + '_' + p.id;
-    return h('label', {class: 'tchip' + (lab ? ' is-me' : ''), for: cid},
-      h('input', {type: 'checkbox', id: cid, checked: on, 'data-fk': o.id + ':' + p.id, on: {change: function(e){ keep.add(p.id); o.toggle(p.id, e.target.checked); draw(cid); }}}),
-      avatar(p), h('span', {text: lab || (p.name + (p.deleted_at ? ' (archived)' : ''))}));
+    var cid = o.id + '_' + p.id, lk = !!(o.locked && o.locked(p.id));   // v2.14.5: watching through the program card: ticked, can't be unticked here
+    return h('label', {class: 'tchip' + (lab ? ' is-me' : '') + (lk ? ' is-lk' : ''), for: cid},
+      h('input', {type: 'checkbox', id: cid, checked: on || lk, disabled: lk, 'data-fk': o.id + ':' + p.id, on: {change: function(e){ keep.add(p.id); o.toggle(p.id, e.target.checked); draw(cid); }}}),
+      avatar(p), h('span', {text: (lab || (p.name + (p.deleted_at ? ' (archived)' : ''))) + (lk ? ' \u00b7 whole program' : '')}));
   }
   function draw(focusId){
     var sel = o.selected(); sel.forEach(function(x){ keep.add(x); });
@@ -5166,6 +5236,7 @@ function taskSheet(id, pid, ret){
       }});
     var wat = peopleChips({id: 'tdWat', label: 'Watchers', open: open.w, keep: keepW, onOpen: function(v){ open.w = v; }, none: 'Nobody is watching yet.', me: tsMe,   // v2.9.0 (F): "Me" first
       selected: function(){ return watchersOf(id).map(function(x){ return x.person_id; }); },
+      locked: function(x){ return watchersOf(id).some(function(z){ return z.person_id === x && z.via === 'program'; }); },   // v2.14.5
       toggle: function(x, on){ var c = D.tasks.get(id); if (!c) return; if (on) addWatcher(c, x); else removeWatcher(c, x); }});
     var prog = progSelect('tdProg', progValueOf(cur), function(v){ moveTaskTo(id, v); });
     // v2.10.0 (Anisha): Project under Program. Saves as you pick; the sheet stays where it is.
@@ -5241,7 +5312,7 @@ function pvWatching(pid){
     var wd = weekData(w); if (!wd) return;
     wd.forEach(function(x){ x.tasks.forEach(function(y){
       if (seen.has(y.t.id)) return;
-      var watching = y.live ? D.tw.has(y.t.id + '|' + pid) : (y.t.task_watchers || []).some(function(z){ return z.person_id === pid; });
+      var watching = y.live ? isWatchingTask(y.t.id, pid) : (y.t.task_watchers || []).concat(x.p.program_watchers || []).some(function(z){ return z.person_id === pid; });   // v2.14.5: + the card's program watchers
       if (!watching) return;
       seen.add(y.t.id);
       var done = y.live ? taskDone(y.t) : !!y.t.done;
@@ -5556,7 +5627,7 @@ async function srchLoad(){
   var key = team + '|' + pid, seq = ++SRCH.seq, rows = new Map(), err = null;
   try {
     for (var from = 0; from < 50000; from += SRCH.cfg.page){   // PostgREST caps one read at 1000 rows: page under it, stop on a short page
-      var r = await sb.from('tasks').select('*, programs!inner(*), mine:task_people!inner(person_id), task_people(*), task_watchers(*)')
+      var r = await sb.from('tasks').select('*, programs!inner(*, program_watchers(*)), mine:task_people!inner(person_id), task_people(*), task_watchers(*)')
         .eq('team', team).is('deleted_at', null).is('programs.deleted_at', null).eq('mine.person_id', pid).order('id').range(from, from + SRCH.cfg.page - 1);
       if (r.error){ err = r.error; break; }
       var data = r.data || [];
@@ -5590,7 +5661,8 @@ function srchPut(rec, week){
   var p = rec.p, t = rec.t; if (!p || !t) return;
   var w = week || (S.weekLoaded === S.week ? S.week : null);
   if (w && p.week === w) return;   // the week the app loaded in full: it is the truth, a task missing there is gone
-  if (!D.programs.has(p.id)) D.programs.set(p.id, Object.assign({}, p));
+  if (!D.programs.has(p.id)){ var pc = Object.assign({}, p); delete pc.program_watchers; D.programs.set(p.id, pc);
+    (p.program_watchers || []).forEach(function(x){ var k = keyOf('program_watchers', x); if (!D.pw.has(k)) D.pw.set(k, Object.assign({}, x)); }); IX = null; }   // v2.14.5
   if (!D.tasks.has(t.id)){
     D.tasks.set(t.id, Object.assign({}, t));
     (rec.tp || []).forEach(function(x){ var k = keyOf('task_people', x); if (!D.tp.has(k)) D.tp.set(k, Object.assign({}, x)); });
@@ -5647,12 +5719,12 @@ async function srchOpen(t, pid, el){
   SRCH.opening = true;
   var team = S.team, ok = false, gone = false, progId = p ? p.id : t.program_id;
   try {
-    var r = await sb.from('programs').select('*, tasks(*, task_people(*), task_watchers(*))').eq('id', progId).eq('team', team).is('deleted_at', null).is('tasks.deleted_at', null);
+    var r = await sb.from('programs').select('*, tasks(*, task_people(*), task_watchers(*)), program_watchers(*)').eq('id', progId).eq('team', team).is('deleted_at', null).is('tasks.deleted_at', null);
     if (!r.error){
       if (r.data && r.data.length){
-        var prog = Object.assign({}, r.data[0]), ts = prog.tasks || []; delete prog.tasks;
+        var prog = Object.assign({}, r.data[0]), ts = prog.tasks || [], pws = prog.program_watchers || []; delete prog.tasks; delete prog.program_watchers;
         var mg = function(table, row){ var k = keyOf(table, row), m = T[table].map(); if (m.has(k)) mergeRow(table, k, row); else m.set(k, Object.assign({}, row)); };
-        mg('programs', prog);
+        mg('programs', prog); pws.forEach(function(y){ mg('program_watchers', y); });   // v2.14.5
         ts.forEach(function(x){
           var tp = x.task_people || [], tw = x.task_watchers || [], tk = Object.assign({}, x); delete tk.task_people; delete tk.task_watchers;
           mg('tasks', tk); tp.forEach(function(y){ mg('task_people', y); }); tw.forEach(function(y){ mg('task_watchers', y); });
@@ -6963,7 +7035,7 @@ async function loadHistory(older){
     var x = e.new || e.old || {};
     if ((e.tbl === 'task_people' || e.tbl === 'task_watchers') && !D.tasks.has(x.task_id) && !S.histNames.tasks[x.task_id]) needT.add(x.task_id);
     if ((e.tbl === 'shift_people' || e.tbl === 'shift_leads') && !D.shifts.has(x.shift_id) && !S.histNames.shifts[x.shift_id]) needS.add(x.shift_id);
-    if (e.tbl === 'tasks' && x.program_id && !D.programs.has(x.program_id) && !(x.program_id in S.histNames.programs)) needP.add(x.program_id);
+    if ((e.tbl === 'tasks' || e.tbl === 'program_watchers') && x.program_id && !D.programs.has(x.program_id) && !(x.program_id in S.histNames.programs)) needP.add(x.program_id);   // v2.14.5: +program_watchers
   });
   var jobs = [];
   if (needT.size) jobs.push(sb.from('tasks').select('id,task,program_id').in('id', Array.from(needT).slice(0, 150)).then(function(x){ (x.data || []).forEach(function(t){ S.histNames.tasks[t.id] = t.task; }); }));
@@ -7027,6 +7099,12 @@ function describe(e){
       var wp = personName(x.person_id), wt = quote(histTaskName(x.task_id) || 'a task');
       if (e.op === 'INSERT') return who + ' added ' + wp + ' as a watcher on ' + wt;
       if (e.op === 'DELETE') return who + ' removed ' + wp + ' as a watcher on ' + wt;
+      return null;
+    }
+    case 'program_watchers': {   // v2.14.5
+      var pwp = personName(x.person_id), pwn = quote(histProgName(x.program_id) || 'a program');
+      if (e.op === 'INSERT') return who + ' added ' + pwp + ' as a watcher on every task of ' + pwn;
+      if (e.op === 'DELETE') return who + ' removed ' + pwp + ' as a watcher on ' + pwn;
       return null;
     }
     case 'programs': {
@@ -7096,7 +7174,7 @@ function describe(e){
   }
   return who + ' changed ' + e.tbl;
 }
-var RESTORABLE = {people: 1, templates: 1, links: 1, programs: 1, tasks: 1, task_people: 1, task_watchers: 1, week_notes: 1, shifts: 1, shift_people: 1};
+var RESTORABLE = {people: 1, templates: 1, links: 1, programs: 1, tasks: 1, task_people: 1, task_watchers: 1, week_notes: 1, shifts: 1, shift_people: 1, program_watchers: 1};   // v2.14.5: +program_watchers
 /* Restore undoes that one change: for an edit, only the fields that change touched are put back,
    so later edits to the same row (a tick, a note) are kept (review M6). Removed assignments and
    anything else go through the database's restore_row. */
@@ -9299,7 +9377,8 @@ window.__rootspa = {S: S, D: D, Q: Q, sb: sb, go: go, version: BUILD,
      repCommon: repCommon, repCommonIx: repCommonIx, openFor: function(pid){ return tasksFor(pid).filter(function(t){ return !personDone(t, pid); }).map(function(t){ return normTask(t.task); }) },
      pvGroups: pvGroups, pvDayEl: pvDayEl, projName: projName, pvGroupMeta: pvGroupMeta, pvGroupCmp: pvGroupCmp,
      projsFor: projsFor, isOverdue: isOverdue, srch: SRCH,
-     repMakeNow: repMakeNow, repDatesIn: repDatesIn, repWindow: repWindow, repOnList: repOnList}};   // v2.14.1: repeating tasks made now (probes)   // v2.12.0: per-person Project list + overdue rule (read-only probes)   // v2.10.0: My tasks day columns (read-only probes)
+     repMakeNow: repMakeNow, repDatesIn: repDatesIn, repWindow: repWindow, repOnList: repOnList,
+     watchersOf: watchersOf, progWatchersOf: progWatchersOf, isWatchingTask: isWatchingTask, pvWatching: pvWatching, watchMe: watchMe}};   // v2.14.5: program watchers (read-only probes)   // v2.14.1: repeating tasks made now (probes)   // v2.12.0: per-person Project list + overdue rule (read-only probes)   // v2.10.0: My tasks day columns (read-only probes)
 })();
 
 </script>
