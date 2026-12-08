@@ -1873,9 +1873,9 @@ li.shift:active:not(:has(:is(button,a,label,input,select,summary):active)){box-s
 .rt-act:hover{background:var(--accent-soft);color:var(--roots-herb)}
 .pj-tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--line2);color:var(--muted)}
 .pj-tag.nodate{background:var(--warn-bg);color:var(--warn)}
-.pj-main .pv-add{display:flex;align-items:center;gap:8px;padding:4px;margin:0 0 var(--space-3,12px);flex-wrap:wrap}
+.pj-main .pv-add{display:flex;flex-direction:row;align-items:center;gap:8px;padding:4px;margin:0 0 var(--space-3,12px);flex-wrap:wrap}
 .pj-main .pv-add input{flex:1 1 200px;min-width:0;border:none;background:transparent;min-height:44px;font-size:16px;padding:0 12px}
-.pj-main .pv-add select{min-height:44px;font-size:16px;max-width:100%}
+.pj-main .pv-add select{width:auto;flex:none;min-height:44px;font-size:16px;max-width:100%}
 .pj-main .pv-add .pv-addbtn{min-height:44px;padding:0 16px;border-radius:999px}
 .gp-form{display:grid;gap:14px}
 .gp-f{display:grid;gap:6px;min-width:0}
@@ -9218,8 +9218,8 @@ function renderViewAsBar(){
       on: {change: function(e){ setViewAs(S.viewAsKind, e.target.value); var w = $('#vaWho'); if (w) w.focus(); }}},
     viewAsList(S.viewAsKind).map(function(p){ return h('option', {value: p.id, text: p.name, selected: p.id === S.viewAs}); })) : null;
   b.replaceChildren(h('span', {class: 'va-l', id: 'vaL', text: 'View as'}),
-    h('div', {class: 'va-seg', role: 'group', 'aria-labelledby': 'vaL'}, btn('admin', 'Admin'), btn('pa', 'PA'), btn('yc', 'YC')), who);
-  if (who) who.value = S.viewAs;
+    h('div', {class: 'va-seg', role: 'group', 'aria-labelledby': 'vaL'}, btn('admin', 'Admin'), btn('pa', 'PA'), btn('yc', 'YC')));
+  if (who){ b.append(who); who.value = S.viewAs; }   // Dec 8 fix: replaceChildren(null) printed the word "null" when no person select
 }
 function applyTheme(){
   var a = ROOTS_HERB, ink = inkFor(a), r = document.documentElement.style;     // one Roots look for every team (v2.2: no team purple)
