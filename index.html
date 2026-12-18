@@ -1902,6 +1902,25 @@ li.shift:active:not(:has(:is(button,a,label,input,select,summary):active)){box-s
 }
 @media (pointer:coarse){ .rt-act,.pj-seg button{min-height:44px} }
 
+/* #682 Projects only: preserve read-first rows, with notes beneath each task. */
+#v-projects .pj-taskbody{flex:1;min-width:0}
+#v-projects .pj-taskbody .rt-open{width:100%;min-height:44px}
+#v-projects .pj-note{display:block;width:100%;min-height:44px;padding:6px 8px 6px 2px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;border:0;border-radius:var(--r-field,8px);background:transparent;color:var(--muted);font:400 14px/1.45 var(--font-sans);cursor:pointer}
+#v-projects .pj-note:hover{background:var(--hover);color:var(--ink)}
+#v-projects .pj-taskactions{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:4px;width:136px;min-width:0;margin-right:8px}
+.pj-taskstate{box-sizing:border-box;max-width:100%;min-height:44px;font:500 14px var(--font-sans);color:var(--ink);background:var(--white);border:1px solid var(--line2);border-radius:var(--r-field,8px);padding:6px 8px}
+#v-projects .pj-taskactions .rt-act{align-self:stretch;margin:0;min-height:44px}
+#v-projects .rtask.v25 .rt-cb{min-width:44px;min-height:44px}
+@media (max-width:767px),(pointer:coarse){
+  .pj-taskstate{font-size:16px;min-height:44px}
+  /* Keep the task readable at phone width. Actions follow it, rather than squeezing its title. */
+  #v-projects .pj-sec .rtask.v25{display:grid;grid-template-columns:36px minmax(0,1fr)}
+  #v-projects .pj-taskbody{grid-column:2;min-width:0}
+  #v-projects .pj-taskactions{grid-column:2;width:auto;flex-direction:row;margin:4px 8px 8px 0}
+  #v-projects .pj-taskactions .pj-taskstate,#v-projects .pj-taskactions .rt-act{flex:1;min-width:0}
+  #v-projects .pj-note{font-size:14px}
+}
+
 </style>
 </head>
 <body>
@@ -8830,6 +8849,7 @@ function myPasswordSheet(ret){
    teams in GP_TEAMS, the same list the database allows undated tasks on (schema_v2_15_1.sql, tasks_undated_teams()).
    Roots DFW (community) is the real team; Grove/Bloom work lives there. Was: practice teams + staging build only. Projects (name, status, hold dates, sections, owner) are managed
    by admins in the UI; the RLS is unchanged (any member of the team may still write projects), pending Aadil. */
+BUILD = '2.15.3';   // #682 local candidate: Projects notes + per-task state. Not published.
 var GP_TEAMS = ['community', 'qa', 'sandbox'];   // v2.15.1: = public.tasks_undated_teams()
 function gpOn(){ return GP_TEAMS.indexOf(S.team) >= 0; }
 function gpCanManage(){ return isAdmin(); }
@@ -8909,6 +8929,23 @@ function gpSetKind(id, kind){
 }
 function gpOwners(t){ return liveAssignees(t.id).map(function(x){ return x.person_id; }); }
 function gpDone(t){ return taskDone(t); }
+/* Existing completion remains authoritative. Never write a column not returned by storage. */
+function gpHasProgress(t){ return !!t && typeof t.project_in_progress === 'boolean'; }
+function gpTaskState(t){ return gpDone(t) ? 'done' : t.project_in_progress ? 'in_progress' : 'not_started'; }
+function gpSetState(id, state){
+  var t = D.tasks.get(id); if (!t || ['not_started', 'in_progress', 'done'].indexOf(state) < 0) return;
+  if (state === 'in_progress' && !gpHasProgress(t)) return;
+  gpSetDone(id, state === 'done');
+  if (state !== 'done' && gpHasProgress(t)) setFields('tasks', id, {project_in_progress: state === 'in_progress'}, taskLabel(t));
+  invalidate('projects');
+}
+function gpStateControl(t){
+  return h('select', {class: 'pj-taskstate', 'data-fk': 'gpstate:' + t.id,
+    'aria-label': 'Status for ' + taskLabel(t), on: {change: function(e){ gpSetState(t.id, e.target.value); }}},
+    [['not_started', 'Not started'], ['in_progress', 'In progress'], ['done', 'Done']].map(function(s){
+      return h('option', {value: s[0], selected: gpTaskState(t) === s[0], disabled: s[0] === 'in_progress' && !gpHasProgress(t)}, s[1]);
+    }));
+}
 function gpRange(a, b){
   if (!validIso(a)) return '';
   var A = isoToDate(a), s = MON_SHORT[A.getMonth()] + ' ' + A.getDate();
@@ -9080,6 +9117,25 @@ function gpTaskSheet(id, ret){
   };
   openSheet({title: 'Task', returnTo: ret, body: draw, refresh: function(){ var b = $('#sheet .sh-body'); if (b && !isTexty(document.activeElement)) b.replaceChildren(draw()); }});
 }
+function gpNoteSheet(id, ret){
+  var t = D.tasks.get(id); if (!t) return;
+  var initial = t.notes || '', baseAt = t.updated_at || null;
+  var note = h('textarea', {id: 'gpNote', rows: '6', 'data-fk': 'gp:note', value: initial});
+  var form = h('form', {class: 'gp-form', on: {submit: function(e){
+    e.preventDefault();
+    var current = D.tasks.get(id);
+    if (!current || current.deleted_at){ toast('This task was archived. Your note has not been saved.', {kind: 'error'}); return; }
+    // Retain the field's original base so the existing compare-and-swap queue catches remote edits.
+    if (note.value !== initial){
+      current.notes = note.value; IX = null;
+      enqueue({kind: 'update', table: 'tasks', key: id, patch: {notes: note.value}, prev: {notes: initial}, label: taskLabel(current), base_at: baseAt});
+    }
+    closeSheet(); invalidate('projects', 'board', 'person');
+  }}}, gpField('Notes for ' + taskLabel(t), 'gpNote', note), h('div', {class: 'gp-foot'},
+    h('button', {type: 'button', 'data-fk': 'gp:notecancel', on: {click: closeSheet}}, 'Cancel'),
+    h('button', {type: 'submit', class: 'primary', 'data-fk': 'gp:notesave'}, 'Save')));
+  openSheet({title: initial.trim() ? 'Edit note' : 'Add note', returnTo: ret, focus: '#gpNote', body: form});
+}
 function gpProjectSheet(id, ret){
   var p = id ? D.projects.get(id) : null; if (id && !p) return;
   var name = h('input', {id: 'gpPn', type: 'text', value: p ? p.name : '', autocomplete: 'off'});
@@ -9131,10 +9187,16 @@ function gpRow(t, opts){
   var cb = h('input', {type: 'checkbox', checked: done, 'data-fk': 'gpcb:' + t.id, 'aria-label': 'Done: ' + taskLabel(t), on: {change: function(e){ gpSetDone(t.id, e.target.checked); }}});
   return h('li', {class: 'rtask v25' + (done ? ' done' : ''), 'data-id': t.id},
     h('label', {class: 'rt-cb'}, cb, h('span', {class: 'rt-box', 'aria-hidden': 'true'})),
-    h('button', {type: 'button', class: 'rt-open', 'aria-haspopup': 'dialog', 'data-fk': 'gpo:' + t.id, on: {click: function(e){ gpTaskSheet(t.id, e.currentTarget); }}},
-      h('span', {class: 'rt-tx', text: taskLabel(t)}), h('span', {class: 'rt-meta'}, parts)),
-    h('button', {type: 'button', class: 'rt-act', 'data-fk': 'gps:' + t.id, 'aria-haspopup': 'dialog', 'aria-label': (wk ? 'Change date: ' : 'Schedule: ') + taskLabel(t),
-      on: {click: function(e){ gpScheduleSheet(t.id, e.currentTarget); }}}, wk ? 'Change' : 'Schedule'));
+    h('div', {class: 'pj-taskbody'},
+      h('button', {type: 'button', class: 'rt-open', 'aria-haspopup': 'dialog', 'data-fk': 'gpo:' + t.id, on: {click: function(e){ gpTaskSheet(t.id, e.currentTarget); }}},
+        h('span', {class: 'rt-tx', text: taskLabel(t)}), h('span', {class: 'rt-meta'}, parts)),
+      h('button', {type: 'button', class: 'pj-note' + ((t.notes || '').trim() ? ' has-note' : ''), 'data-fk': 'gpnote:' + t.id,
+        'aria-label': ((t.notes || '').trim() ? 'Edit notes for ' : 'Add note for ') + taskLabel(t), 'aria-haspopup': 'dialog',
+        'aria-describedby': (t.notes || '').trim() ? 'gpnote-text-' + t.id : null,
+        on: {click: function(e){ gpNoteSheet(t.id, e.currentTarget); }}}, h('span', {id: 'gpnote-text-' + t.id, text: (t.notes || '').trim() ? t.notes : '+ Add note'}))),
+    h('div', {class: 'pj-taskactions'}, gpStateControl(t),
+      h('button', {type: 'button', class: 'rt-act', 'data-fk': 'gps:' + t.id, 'aria-haspopup': 'dialog', 'aria-label': (wk ? 'Change date: ' : 'Schedule: ') + taskLabel(t),
+        on: {click: function(e){ gpScheduleSheet(t.id, e.currentTarget); }}}, wk ? 'Change' : 'Schedule')));
 }
 function gpSortTasks(list){
   return list.slice().sort(function(a, b){
