@@ -1901,6 +1901,32 @@ li.shift:active:not(:has(:is(button,a,label,input,select,summary):active)){box-s
 }
 @media (pointer:coarse){ .rt-act,.pj-seg button{min-height:44px} }
 
+/* #682 Projects only: preserve read-first rows, with notes beneath each task. */
+#v-projects .pj-taskbody{flex:1;min-width:0}
+#v-projects .pj-taskbody .rt-open{width:100%;min-height:44px}
+#v-projects .pj-note{display:block;width:100%;min-height:44px;padding:6px 8px 6px 2px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;border:0;border-radius:var(--r-field,8px);background:transparent;color:var(--muted);font:400 14px/1.45 var(--font-sans);cursor:pointer}
+#v-projects .pj-note:hover{background:var(--hover);color:var(--ink)}
+.pj-notes,.pj-notes button{min-width:0;overflow-wrap:anywhere}
+.pj-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;max-width:34rem;gap:4px}
+.pj-notes button.pj-delete{border:0;background:transparent;color:var(--muted);padding:4px 8px;font-size:14px}
+.pj-notes button.pj-delete:hover{background:var(--hover);color:var(--ink)}
+.pj-entry .pj-delete,.pj-notes .pj-note{min-height:44px;min-width:44px}
+#sheet .pj-notes .pj-note{white-space:pre-wrap;text-align:left;background:transparent;color:var(--ink);border:0}
+#confirmDlg .sh-body p{overflow-wrap:anywhere;white-space:pre-wrap}
+#v-projects .pj-taskactions{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:4px;width:136px;min-width:0;margin-right:8px}
+.pj-taskstate{box-sizing:border-box;max-width:100%;min-height:44px;font:500 14px var(--font-sans);color:var(--ink);background:var(--white);border:1px solid var(--line2);border-radius:var(--r-field,8px);padding:6px 8px}
+#v-projects .pj-taskactions .rt-act{align-self:stretch;margin:0;min-height:44px}
+#v-projects .rtask.v25 .rt-cb{min-width:44px;min-height:44px}
+@media (max-width:767px),(pointer:coarse){
+  .pj-taskstate{font-size:16px;min-height:44px}
+  /* Keep the task readable at phone width. Actions follow it, rather than squeezing its title. */
+  #v-projects .pj-sec .rtask.v25{display:grid;grid-template-columns:36px minmax(0,1fr)}
+  #v-projects .pj-taskbody{grid-column:2;min-width:0}
+  #v-projects .pj-taskactions{grid-column:2;width:auto;flex-direction:row;margin:4px 8px 8px 0}
+  #v-projects .pj-taskactions .pj-taskstate,#v-projects .pj-taskactions .rt-act{flex:1;min-width:0}
+  #v-projects .pj-note{font-size:14px}
+}
+
 </style>
 </head>
 <body>
@@ -1980,7 +2006,7 @@ li.shift:active:not(:has(:is(button,a,label,input,select,summary):active)){box-s
 var SB_URL = '';
 var SB_ANON = '';
 var DOMAIN = 'roots-pa.cornerthree.ai';
-var BUILD = '2.15.0';   // v2.15.0 (Omar, Dec 8 2026, #387 Grove Projects, STAGING + practice teams only): a team-wide Projects tab with sections / weeks / no-date tasks. Was 2.14.5:   // v2.14.5 (Ummehani, Dec 3: Nadya watches a whole program card): program_watchers; a task's watchers = its own watchers + the card's program watchers (deduped), so tasks added later by anyone or Po are watched too. Was 2.14.4: // v2.14.4 (Ummehani, Dec 3): a program you lead (Grove coordinator) counts as yours on Calendar Mine and PA shifts Mine. Was 2.14.3: // v2.14.3 (Ummehani, Dec 2): PA program board rows assigned to you get a tick box for your own part (same as My tasks). Was 2.14.2: // v2.14.2 (Ummehani, Nov 30): an undated card with no calendar event (Bloom Ops & Planning) takes the department in its name, so it shows under Bloom and All departments. Was 2.14.1: // v2.14.1 (Anisha, Nov 17: a weekly repeating task she added did not show on My tasks until Po's next hourly run): saving a repeating task (or changing its who / day, or turning it back on) puts its dated tasks on the lists straight away, same shape + source as Po, so Po skips them; the toast says it is on the list. Was 2.14.0: // v2.14.0 (Anisha, Nov 16 9:38am): My tasks search bar ("search any current or past tasks": every week, done and open, title / note / program / project, results grouped by week newest first). Was 2.13.0: // v2.13.0 (Anisha, Nov 11 4:34pm): My tasks Today / This week switch (Today first) and moving a task to the week you're in (open-task sheet week switch + "Move N open tasks to this week" on a past week). Was 2.12.2: // v2.12.2: Anisha Nov 3 7:23pm (task box field order: Task, Note, Program, Project, Who, Day, Watchers, in the Add task sheet and the open-task sheet). Was 2.12.1: // v2.12.1: Anisha Nov 3 4:30pm (My tasks day columns at least 300px wide with a sideways scroll + edge arrows, full titles/notes/program lines, group header names never squeezed). Was 2.12.0: // v2.12.0: Anisha Oct 28 (My tasks keeps overdue tasks under their day with a red icon and a red "N overdue" on the group header, PAs see "N spots left" next to Sign up, the Project list is per person). Was 2.11.1:   // v2.11.1: Calendar month, Mine: when all of the person's sign-ups are before today the empty note and "See N that need a PA" show above the "Show N earlier days" link. Was 2.11.0:   // v2.11.0: Anisha Oct 27 (month +more in place, Common tasks pick list, admin My tasks trimmed, Add task on group headers, done tasks to the bottom). Was 2.10.0:   // v2.9.0: before-go-live items (Oct 23 call: arrival time, watchers for PAs, program lead sign-up, repeating tasks, own password, View as picker). Was 2.8.0: v2.8.0: PA trial feedback (Oct 23 call): week ranges + week dropdown, My tasks by program, sign-up assigns tasks, PA board Mine + folded cards
+var BUILD = '2.15.2';   // v2.15.2 (Anisha Dec 15, #roots-ops 1797379133.156209): My tasks Project -> Folder; the Projects tab lists only rows marked kind='project' (needs schema_v2_15_2 projects.kind; until then it behaves as 2.15.1). Was 2.15.1:   // v2.15.1 (Omar, Dec 15 2026, #627): Projects promoted to the signed-in app for Roots DFW (community) + practice teams. Was 2.15.0:   // v2.15.0 (Omar, Dec 8 2026, #387 Grove Projects, STAGING + practice teams only): a team-wide Projects tab with sections / weeks / no-date tasks. Was 2.14.5:   // v2.14.5 (Ummehani, Dec 3: Nadya watches a whole program card): program_watchers; a task's watchers = its own watchers + the card's program watchers (deduped), so tasks added later by anyone or Po are watched too. Was 2.14.4: // v2.14.4 (Ummehani, Dec 3): a program you lead (Grove coordinator) counts as yours on Calendar Mine and PA shifts Mine. Was 2.14.3: // v2.14.3 (Ummehani, Dec 2): PA program board rows assigned to you get a tick box for your own part (same as My tasks). Was 2.14.2: // v2.14.2 (Ummehani, Nov 30): an undated card with no calendar event (Bloom Ops & Planning) takes the department in its name, so it shows under Bloom and All departments. Was 2.14.1: // v2.14.1 (Anisha, Nov 17: a weekly repeating task she added did not show on My tasks until Po's next hourly run): saving a repeating task (or changing its who / day, or turning it back on) puts its dated tasks on the lists straight away, same shape + source as Po, so Po skips them; the toast says it is on the list. Was 2.14.0: // v2.14.0 (Anisha, Nov 16 9:38am): My tasks search bar ("search any current or past tasks": every week, done and open, title / note / program / project, results grouped by week newest first). Was 2.13.0: // v2.13.0 (Anisha, Nov 11 4:34pm): My tasks Today / This week switch (Today first) and moving a task to the week you're in (open-task sheet week switch + "Move N open tasks to this week" on a past week). Was 2.12.2: // v2.12.2: Anisha Nov 3 7:23pm (task box field order: Task, Note, Program, Project, Who, Day, Watchers, in the Add task sheet and the open-task sheet). Was 2.12.1: // v2.12.1: Anisha Nov 3 4:30pm (My tasks day columns at least 300px wide with a sideways scroll + edge arrows, full titles/notes/program lines, group header names never squeezed). Was 2.12.0: // v2.12.0: Anisha Oct 28 (My tasks keeps overdue tasks under their day with a red icon and a red "N overdue" on the group header, PAs see "N spots left" next to Sign up, the Project list is per person). Was 2.11.1:   // v2.11.1: Calendar month, Mine: when all of the person's sign-ups are before today the empty note and "See N that need a PA" show above the "Show N earlier days" link. Was 2.11.0:   // v2.11.0: Anisha Oct 27 (month +more in place, Common tasks pick list, admin My tasks trimmed, Add task on group headers, done tasks to the bottom). Was 2.10.0:   // v2.9.0: before-go-live items (Oct 23 call: arrival time, watchers for PAs, program lead sign-up, repeating tasks, own password, View as picker). Was 2.8.0: v2.8.0: PA trial feedback (Oct 23 call): week ranges + week dropdown, My tasks by program, sign-up assigns tasks, PA board Mine + folded cards
 // was 2.7.2: // v2.7.2: departments are one shared filter (Calendar, Board, PA shifts), never a team; no team chips at sign-in
 // v2.7.1: Calendar filter is one dropdown (departments + Needs a PA); Board tab for PAs/YCs with Take it
 // v2.6.9:   // v2.6.9: Community team shown as "Roots DFW"; a PA/YC calendar opens on her own programs ("Mine"); the picked filter stays in view
@@ -1992,7 +2018,7 @@ var ICON512 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkO
 
 var STAGING = '1' === '1';   // staging build: opens only Sandbox / QA (practice data)
 var STAGING_TEAMS = ['sandbox', 'qa'];
-STAGING_TEAMS = ['sample'];   // the no-sign-in sample preview opens only its own made-up team (a1_demo.js)
+STAGING_TEAMS = ['sample'];
 var TEAM_NAMES = {community: 'Roots DFW'};   // v2.6.9 (Omar Oct 21): the community team holds every department's programs; Community is one department
 var PICKER = [
   {team:'community', team_name:'Roots DFW', accent:'#2e4a0d'}
@@ -2033,7 +2059,7 @@ function progKey(name){
 var CAL_FIELDS = {date:1, date_text:1, start_time:1, end_time:1, time_text:1, program:1, location:1, dept:1, month:1, cal_event_id:1, cal_status:1, cal_synced_at:1};
 function isCalRow(s){ return !!(s && s.cal_event_id); }
 var NO_SHIFT_TEAMS = {staff: 1};     // Staff (admins only) has no PA shifts
-NO_SHIFT_TEAMS.sample = 1;   // sample preview: no calendar or PA shifts
+NO_SHIFT_TEAMS.sample = 1;
 var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var MON_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var WEEKDAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -2057,7 +2083,7 @@ var ROOTS_GREEN = '#202f0e', ROOTS_HERB = '#2e4a0d';
 var DEPT_COLOR = {'Community':'#2e4a0d', 'The Grove':'#293d93', 'Bloom':'#e59e2c', 'College':'#c24a48'};
 var TEAM_COLOR = {community:'#2e4a0d', grove:'#293d93', bloom:'#e59e2c', staff:'#4b5563', sandbox:'#7a5c2e', qa:'#7a5c2e'};
 var LS = 'rootspa:';
-LS = 'rootspa-demo:';   // sample preview: its own keys, never the real app's saved team, queue or settings
+LS = 'rootspa-demo:';
 
 /* ---------- tiny helpers ---------- */
 function $(s, r){ return (r || document).querySelector(s); }
@@ -2213,7 +2239,7 @@ function agentLabel(label){ return String(label || '').replace(/\s*\(agent\)\s*$
 
 /* ---------- supabase ---------- */
 
-var sb = demoClient();   // sample preview: the in-browser sample store, no backend client at all
+var sb = demoClient();
 
 /* ---------- state ---------- */
 var S = {
@@ -2224,7 +2250,7 @@ var S = {
   person: null, dayFilter: 'all', histLimit: 100, hist: null, histErr: null, histNames: {tasks:{}, shifts:{}, programs:{}},
   signingOut: false, reauthOpen: false, pointerDown: false, lastHidden: 0, prevWeekCarry: null,
   shiftMonths: new Set(), shiftLoading: new Set(),
-  projMine: new Set(), projHist: null, ptAt: 0   // v2.12.0: projects this login created (history), when the per-person project read last landed
+  projMine: new Set(), projHist: null, ptAt: 0, projKind: null   // v2.12.0: projects this login created (history), when the per-person project read last landed
 };
 var D = {
   people: new Map(), templates: new Map(), links: new Map(), programs: new Map(), tasks: new Map(),
@@ -2436,7 +2462,19 @@ function demoClient(){
     upsert: function(v, o){ this.op = 'upsert'; this.v = v; this.o = o || {}; return this; },
     update: function(v){ this.op = 'update'; this.v = v; return this; },
     delete: function(){ this.op = 'delete'; return this; },
-    then: function(ok, bad){ var me = this; return new Promise(function(res){ setTimeout(function(){ try { res(me._run()); } catch (e){ res({data: null, error: {message: String(e && e.message || e)}, status: 500}); } }, 0); }).then(ok, bad); },
+    then: function(ok, bad){
+      var me = this, run = function(){
+        var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (saved && saved.v === VER) db = saved;
+        db.t.tasks.forEach(function(row){
+          if (row.project_in_progress == null) row.project_in_progress = false;
+          if (!row.project_notes) row.project_notes = [];
+          lastTs = Math.max(lastTs, Date.parse(row.updated_at) || 0);
+        });
+        return me._run();
+      };
+      return Promise.resolve().then(function(){ return navigator.locks ? navigator.locks.request(KEY, run) : run(); }).then(ok, bad);
+    },
     _top: function(){ var fs = this.f.filter(function(f){ return !f.path; }); return rows(this.table).filter(function(r){ return fs.every(function(f){ return test(r, f); }); }); },
     _run: function(){
       var t = this.table, me = this, st = 200, data;
@@ -2455,6 +2493,7 @@ function demoClient(){
         var list = Array.isArray(this.v) ? this.v : [this.v];
         for (var i = 0; i < list.length; i++){
           var row = clone(list[i]), cur = rows(t).find(function(x){ return same(t, x, row); });
+          if (!cur && t === 'tasks') row = Object.assign({project_notes: [], project_in_progress: false}, row);
           ts = now();
           if (cur){
             if (this.op === 'insert') return {data: null, error: {message: 'duplicate key value violates unique constraint', code: '23505'}, status: 409};
@@ -2523,6 +2562,7 @@ function demoSeed(team, uid, now){
     if (who) t.task_people.push({task_id: id, person_id: who, team: team, done: !!done, updated_at: ts});
   };
   task('sample_t_r1', 'sample_prj_retreat', 'Venue and travel', 'Shortlist three possible venues');
+  t.tasks[0].notes = 'Check weekend availability.';
   task('sample_t_r2', 'sample_prj_retreat', 'Venue and travel', 'Ask venues about group rates for a weekend');
   task('sample_t_r3', 'sample_prj_retreat', 'Venue and travel', 'Draft a packing list for attendees', w1, '', null);
   task('sample_t_r4', 'sample_prj_retreat', 'Program', 'Outline the weekend schedule', w0, 'Wednesday', 'sample_p_alex');
@@ -2708,10 +2748,26 @@ async function run(batch){
 function tsKey(s){ if (!s) return ''; var m = String(s).match(/\.(\d+)/); return Math.floor(tsMs(s) / 1000) + '.' + ((m ? m[1] : '') + '000000').slice(0, 6); }
 function cfNorm(f, v){ if (f === 'deleted_at') return !!v; return v == null ? '' : v; }
 function sameVal(f, a, b){ a = cfNorm(f, a); b = cfNorm(f, b); if (typeof a === 'boolean' || typeof b === 'boolean') return !!a === !!b; return same(a, b); }
+// Merge by stable ID. Even Keep mine must retain unrelated remote edits and additions.
+function mergeNotes(base, mine, theirs, patch, conflicts){
+  var before = new Map(base || []), local = new Map(mine), remote = new Map(theirs || []), disputed = [];
+  new Set(Array.from(before.keys()).concat(Array.from(local.keys()))).forEach(function(id){
+    if (local.get(id) === before.get(id) || local.get(id) === remote.get(id)) return;
+    if (remote.get(id) !== before.get(id)) disputed.push(id);
+    else if (local.has(id)) remote.set(id, local.get(id)); else remote.delete(id);
+  });
+  var merged = Array.from(remote);
+  if (!same(merged, theirs || [])) patch.project_notes = merged;
+  if (disputed.length){
+    disputed.forEach(function(id){ if (local.has(id)) remote.set(id, local.get(id)); else remote.delete(id); });
+    conflicts.push({field: 'project_notes', mine: Array.from(remote), theirs: merged});
+  }
+}
 function mergePlan(o, srv){
   var patch = {}, conflicts = [];
   for (var f in o.patch){
     var mine = o.patch[f], theirs = srv[f], hasBase = !!o.prev && (f in o.prev), base = hasBase ? o.prev[f] : undefined;
+    if (f === 'project_notes'){ mergeNotes(base, mine, theirs, patch, conflicts); continue; }
     if (sameVal(f, theirs, mine)) continue;                                   // already there
     if (!hasBase || sameVal(f, theirs, base)){ patch[f] = mine; continue; }    // only this device changed it
     if (sameVal(f, mine, base)) continue;                                     // changed back here: theirs stays
@@ -2723,7 +2779,8 @@ function mergePlan(o, srv){
 async function runUpdate(o){
   var t = o.table, m = matchOf(t, o.key), r;
   var base = o.base_at;   // a live update may move o.base_at while this is in flight
-  if (base){
+  var noteWrite = t === 'tasks' && ('project_notes' in o.patch || 'notes' in o.patch);
+  if (base && !noteWrite){
     r = await sb.from(t).update(o.patch).match(m).eq('updated_at', base).select();
     if (r.error) return r;
     if (Array.isArray(r.data) && r.data.length){ r.casFrom = base; return r; }
@@ -2734,6 +2791,7 @@ async function runUpdate(o){
     var cur = await sb.from(t).select('*').match(m).maybeSingle();
     if (cur.error) return cur;
     if (!cur.data) return {error: {message: 'not found', code: 'NOROW'}, status: 404, data: null};
+    if (noteWrite && cur.data.deleted_at && !('deleted_at' in o.patch)) return {error: {message: 'Task archived', code: 'NOROW'}, status: 404, data: null};
     // the swap found nothing, yet nobody wrote in between: the update itself was refused (as before R-01)
     if (seen !== null && tsKey(cur.data.updated_at) === seen) return {error: {message: 'not found', code: 'NOROW'}, status: 404, data: null};
     seen = tsKey(cur.data.updated_at);
@@ -2841,6 +2899,7 @@ async function flush(){
     Q.items.splice(0, batch.length); Q.authTries = 0;
     S.offline = false; Q.failed = false; Q.backoff = 1000; Q.savedOnce = true;
     if (Array.isArray(res.data)) ackRows(first.table, res.data);
+    if (first.table === 'projects' && Array.isArray(res.data)) projKindSeen(res.data[0]);   // v2.15.2
     // R-01: later edits of this row built on this save; a merged save brings the other device's changes in
     if (first.kind === 'update' && res.casFrom && res.data && res.data[0]) rebaseOps(first.table, first.key, res.casFrom, res.data[0].updated_at);
     if ((first.kind === 'insert' || first.kind === 'upsert') && Array.isArray(res.data)) res.data.forEach(function(r){ rebaseOps(first.table, keyOf(first.table, r), null, r.updated_at); });
@@ -2970,6 +3029,7 @@ function addConflicts(op, list, srv, team){
   CF.items = items; CF.hide = false; cfSave(); cfRender(true); updateSaveState();
 }
 function cfShow(v, field){
+  if (field === 'project_notes' && Array.isArray(v)) return v.map(function(p){ return p[1]; }).join('\n') || '(empty)';
   if (v == null || v === '' || (Array.isArray(v) && !v.length)) return '(empty)';
   if (field === 'program_id'){ var p = D.programs.get(v); return p ? (p.name || 'another program') : 'another program'; }
   if (field === 'lead_ids' && Array.isArray(v)) return v.map(personName).join(', ');
@@ -3103,9 +3163,11 @@ async function loadShared(){
   D.rep.clear(); if (!res[5].error) (res[5].data || []).forEach(function(r){ D.rep.set(r.id, r); });   // v2.9.0
   // v2.10.0: team-wide like templates and links, replaced whole on every shared load (pending inserts stay, applyQueueToState below)
   D.projects.clear(); if (!res[6].error) (res[6].data || []).forEach(function(r){ if (!r.deleted_at) D.projects.set(r.id, r); });
+  if (!res[6].error && (res[6].data || []).length) S.projKind = Object.prototype.hasOwnProperty.call(res[6].data[0], 'kind');   // v2.15.2: projects.kind is there
+  else if (!res[6].error) S.projKind = null;
   S.sharedLoaded = true; IX = null;
   applyQueueToState();      // people, Master programs, links and projects added offline stay on screen through a refresh (review P12)
-  ptRefresh(); if (!S.projHist) ptHistory();   // v2.12.0: who has worked on which project; which projects this login made
+  ptRefresh(); if (!S.projHist) ptHistory(); if (S.projKind === null) projKindProbe();   // v2.12.0; v2.15.2: who has worked on which project; which projects this login made
 }
 async function fetchWeek(team, week){
   return Promise.all([
@@ -3295,6 +3357,7 @@ function onRemote(t, p){
   if (t === 'office_hours'){ if (row.deleted_at){ if (D.oh.delete(row.id)) invalidateFor(t); return; } if (!S.shiftMonths.has(monthOf(row.date))) return; }
   if (t === 'templates' && row.tasks) row.tasks = normTplTasks(row.tasks);
   // v2.10.0: a project archived or deleted elsewhere leaves every project list here too
+  if (t === 'projects') projKindSeen(row);   // v2.15.2
   if (t === 'projects' && row.deleted_at){ if (map.has(key)){ map.delete(key); IX = null; invalidateFor(t); } return; }
   if (t === 'task_estimates' && !estOn()) return;
   // a program, task or shift this device never loaded is coming back (restored from History, undo
@@ -3324,6 +3387,7 @@ function mergeRow(t, key, inc){
   return changed;
 }
 function invalidateFor(t){
+  if (t === 'tasks' && S.tab === 'projects') invalidate('projects');
   if (t === 'programs' || t === 'tasks' || t === 'task_people' || t === 'task_watchers' || t === 'program_watchers') invalidate('board', 'person', 'cal', 'pas');
   else if (t === 'people') invalidate('board', 'person', 'shifts', 'master', 'settings', 'cal', 'pas');
   else if (t === 'templates') invalidate('master', 'board', 'cal');
@@ -3763,6 +3827,29 @@ function projLabel(p){ var n = (p && p.name ? String(p.name).trim() : ''); retur
 function projList(){ return Array.from(D.projects.values()).filter(function(p){ return !p.deleted_at; }).sort(function(a, b){ return (a.sort || 0) - (b.sort || 0) || projLabel(a).toLowerCase().localeCompare(projLabel(b).toLowerCase()); }); }
 function projById(id){ var p = id ? D.projects.get(id) : null; return p && !p.deleted_at ? p : null; }
 /* the project's name for a task, '' when it has none (so 'Personal' shows as before) */
+/* v2.15.2 (Anisha, Dec 15): "the projects label on the my tasks should be called something else? Like Folder? and then there's an
+   actual projects tab for the bigger things". One table, two kinds: projects.kind = 'folder' (default: every My tasks category, made by
+   staff or an agent) or 'project' (put on the Projects tab on purpose by an admin). Nothing is inferred from a name, people, dates or counts.
+   Folder mode is on only once the database has the column (S.projKind === true); before that every word and list is as in 2.15.1. */
+function folderMode(){ return S.projKind === true; }
+function projIsShared(p){ return !folderMode() || !!(p && p.kind === 'project'); }
+function fWord(cap){ return folderMode() ? (cap ? 'Folder' : 'folder') : (cap ? 'Project' : 'project'); }
+/* whether projects.kind exists, read from a whole row (never select=kind: without the column that is a 400 in the console).
+   This team has no rows: look at one row of any team this login can read. None anywhere: stay unknown (2.15.1 behaviour)
+   until the first saved or realtime projects row says (projKindSeen). */
+function projKindSeen(r){
+  if (S.projKind !== null || !r || typeof r !== 'object' || !('id' in r)) return;
+  S.projKind = Object.prototype.hasOwnProperty.call(r, 'kind');
+  invalidate('board', 'person', 'cal', 'projects');
+}
+async function projKindProbe(){
+  var team = S.team; if (!team || !S.session || S.projKind !== null) return;
+  try {
+    var r = await sb.from('projects').select('*').limit(1);
+    if (team !== S.team || r.error) return;
+    projKindSeen((r.data || [])[0]);
+  } catch (e){}
+}
 function projNameOf(t){ var p = projById(t && t.project_id); return p ? projLabel(p) : ''; }
 function projNextSort(){ var m = -1; Array.from(D.projects.values()).forEach(function(p){ if ((p.sort || 0) > m) m = p.sort || 0; }); return m + 1; }
 /* new project through the same queue as every other team row. team is set here; updated_at/updated_by
@@ -3844,7 +3931,7 @@ function setTaskProject(id, v){
   var t = D.tasks.get(id); if (!t) return;
   setFields('tasks', id, {project_id: v || null}, taskLabel(t));
   invalidate('board', 'person', 'cal');
-  announce(v ? 'Project set to ' + quote(projLabel(projById(v) || {})) : 'No project');
+  announce(v ? fWord(true) + ' set to ' + quote(projLabel(projById(v) || {})) : 'No ' + fWord());
 }
 
 /* Undo an archive. Works even when a background refresh has already dropped the archived row
@@ -5112,7 +5199,7 @@ function projSelect(id, cur, onChange, getPeople){
   var val = cur && cur !== '__new' ? cur : '', madeHere = new Set();   // v2.12.0: getPeople() = whose projects to offer; madeHere = made in this sheet
   var sel = h('select', {id: id, class: 'pill-sel', 'data-fk': id, on: {change: function(){ pick(sel.value); }}});
   var inp = h('input', {type: 'text', id: id + 'New', autocomplete: 'off', enterkeyhint: 'done',
-    placeholder: 'New project\u2019s name', 'aria-label': 'New project\u2019s name'});
+    placeholder: 'New ' + fWord() + '\u2019s name', 'aria-label': 'New ' + fWord() + '\u2019s name'});
   var addBtn = h('button', {type: 'button', class: 'primary', on: {click: function(){ addIt(); }}}, 'Add');
   var newBox = h('div', {class: 'proj-new', hidden: true}, inp, addBtn,
     h('button', {type: 'button', on: {click: function(){ cancel(); }}}, 'Cancel'));
@@ -5120,10 +5207,16 @@ function projSelect(id, cur, onChange, getPeople){
   wrap.refresh = function(){ fill(); };   // v2.12.0: the sheet's people changed
   function fill(){
     var list = projsFor(getPeople ? getPeople() : [], val, madeHere);   // v2.12.0 (Anisha, Oct 28): only this person's projects
-    var opts = [h('option', {value: '', text: 'No project'})].concat(list.map(function(p){ return h('option', {value: p.id, text: projLabel(p)}); }));
+    var opt = function(p){ return h('option', {value: p.id, text: projLabel(p)}); };
+    var opts = [h('option', {value: '', text: 'No ' + fWord()})];
+    if (folderMode()){   // v2.15.2: folders first, then the shared Projects this person is in, under their own heading
+      var sh = list.filter(projIsShared);
+      opts = opts.concat(list.filter(function(p){ return !projIsShared(p); }).map(opt));
+      if (sh.length) opts.push(h('optgroup', {label: 'Projects'}, sh.map(opt)));
+    } else opts = opts.concat(list.map(opt));
     // a project archived elsewhere but still on this task stays listed, so the field shows what the task says
-    if (val && !list.some(function(p){ return p.id === val; })) opts.push(h('option', {value: val, text: 'This project (archived)'}));
-    sel.replaceChildren.apply(sel, opts.concat([h('option', {value: '__new', text: '+ New project\u2026'})]));
+    if (val && !list.some(function(p){ return p.id === val; })) opts.push(h('option', {value: val, text: 'This ' + fWord() + ' (archived)'}));
+    sel.replaceChildren.apply(sel, opts.concat([h('option', {value: '__new', text: '+ New ' + fWord() + '\u2026'})]));
     sel.value = val;
   }
   function pick(v){
@@ -5136,12 +5229,12 @@ function projSelect(id, cur, onChange, getPeople){
   function cancel(){ shutBox(); sel.focus(); }
   function addIt(){
     var name = inp.value.replace(/\s+/g, ' ').trim();
-    if (!name){ toast('Type a project name first.'); inp.focus(); return; }
+    if (!name){ toast('Type a ' + fWord() + ' name first.'); inp.focus(); return; }
     var before = val, had = !!projList().find(function(p){ return projLabel(p).toLowerCase() === name.toLowerCase(); });
     var made = addProject(name);
-    if (!made){ toast('Couldn\u2019t add that project. Please try again.', {kind: 'error'}); shutBox(); return; }
+    if (!made){ toast('Couldn\u2019t add that ' + fWord() + '. Please try again.', {kind: 'error'}); shutBox(); return; }
     madeHere.add(made.id); val = made.id; fill(); shutBox(); onChange(val);
-    if (!had){ toast('Added project ' + quote(projLabel(made)) + '.'); announce('Project ' + quote(projLabel(made)) + ' added'); }
+    if (!had){ toast('Added ' + fWord() + ' ' + quote(projLabel(made)) + '.'); announce(fWord(true) + ' ' + quote(projLabel(made)) + ' added'); }
     // the write can still be refused (no access, table missing): put the field back rather than leave a project that isn't there
     whenSaved(function(){
       var live = D.projects.get(made.id);
@@ -5360,7 +5453,7 @@ function addTaskSheet(o){
     h('div', {class: 'pv-add at-text'}, h('label', {class: 'field', for: 'atText', text: 'Task'}), txt),
     h('div', null, h('label', {class: 'field', for: 'atNote', text: 'Note'}), note),
     h('div', null, h('label', {class: 'field', for: 'atProg', text: 'Program'}), prog, prog.hint),
-    h('div', {class: 'at-proj'}, h('label', {class: 'field', for: 'atProj', text: 'Project'}), proj),
+    h('div', {class: 'at-proj'}, h('label', {class: 'field', for: 'atProj', text: fWord(true)}), proj),
     who.el,
     dayBox,
     more.el, err);
@@ -5513,7 +5606,7 @@ function taskSheet(id, pid, ret){
       h('div', null, h('label', {class: 'field', for: 'tdNote', text: 'Note'}), note),
       // v2.12.2 (Anisha, Nov 3 7:23pm): same order as the Add task sheet: Task, Note, Program, Project, Who, Day, Watchers, estimate (was Who, Watchers, Program, Project, Day)
       h('div', null, h('label', {class: 'field', for: 'tdProg', text: 'Program'}), prog, prog.hint, board),
-      h('div', {class: 'td-proj'}, h('label', {class: 'field', for: 'tdProj', text: 'Project'}), proj),
+      h('div', {class: 'td-proj'}, h('label', {class: 'field', for: 'tdProj', text: fWord(true)}), proj),
       who.el,
       days,
       wat.el,
@@ -5725,7 +5818,7 @@ function pvWrap(ol, key){
 }
 function pvGroupName(g){
   if (g.kind === 'misc') return '(Misc.)';
-  if (g.kind === 'proj') return g.pname || 'Project';
+  if (g.kind === 'proj') return g.pname || fWord(true);
   if (g.p) return progLabel(g.p);
   return (g.ev && (g.ev.program || '').trim()) || 'Untitled event';
 }
@@ -5736,7 +5829,7 @@ function pvGroupCmp(a, b){
 }
 function pvGroupHead(g, pid){
   if (g.kind === 'misc') return {name: '(Misc.)', when: '', ev: null};
-  if (g.kind === 'proj') return {name: g.pname || 'Project', when: '', ev: null};
+  if (g.kind === 'proj') return {name: g.pname || fWord(true), when: '', ev: null};
   var s = g.ev, p = g.p;
   if (s){
     var nm = (s.program || '').trim() || 'Untitled event', where = locText(s.location);
@@ -8973,12 +9066,14 @@ function myPasswordSheet(ret){
    its tasks across all weeks grouped by Section or by Week, plus tasks with no week yet ("No date yet").
    One task = one row: scheduling gives the SAME row a personal card in the chosen week (as Add task does for
    "No program"), unscheduling puts program_id back to null. Nothing is copied.
-   Practice teams only (GP_TEAMS) and only in the staging build: the database refuses undated tasks on any other
-   team (schema_v2_15_0.sql, tasks_undated_teams()). Projects (name, status, hold dates, sections, owner) are managed
+   v2.15.1 (Omar, Dec 15 2026 "lets proceed to pushing this to the the actual app", #627): on in every build for the
+   teams in GP_TEAMS, the same list the database allows undated tasks on (schema_v2_15_1.sql, tasks_undated_teams()).
+   Roots DFW (community) is the real team; Grove/Bloom work lives there. Was: practice teams + staging build only. Projects (name, status, hold dates, sections, owner) are managed
    by admins in the UI; the RLS is unchanged (any member of the team may still write projects), pending Aadil. */
-var GP_TEAMS = ['qa', 'sandbox'];
-GP_TEAMS = ['sample'];
-function gpOn(){ return STAGING && GP_TEAMS.indexOf(S.team) >= 0; }
+BUILD = '2.15.4';   // #761 independent project task notes
+
+var GP_TEAMS = ['community', 'qa', 'sandbox'];   // v2.15.1: = public.tasks_undated_teams()
+function gpOn(){ return S.team === 'sample'; return GP_TEAMS.indexOf(S.team) >= 0; }
 function gpCanManage(){ return isAdmin(); }
 var GP = {rows: new Map(), arch: [], busy: false, again: false, err: null, loaded: null, timer: null, proj: null, mode: 'sections', archOpen: false, draft: ''};
 var GP_STATUS = {'': '', planning: 'Planning', hold: 'Hold', active: 'Active', done: 'Done'};
@@ -9035,8 +9130,44 @@ function gpTasks(pid, archived){
   GP.rows.forEach(function(rec, id){ if (!D.tasks.has(id) && rec.t.project_id === pid && !!rec.t.deleted_at === !!archived) out.push(rec.t); });
   return out;
 }
+/* v2.15.2 (Anisha, Dec 15): the tab lists projects, not folders. A row is listed when an admin put it here (kind 'project'), or, so no task
+   is ever left with nowhere to show, while it still holds an open task with no date (only this tab can show those). Before the database
+   has projects.kind, projIsShared() is true for every row and the tab is exactly 2.15.1. */
+function gpOpenUndated(pid){ return gpTasks(pid).filter(function(t){ return !gpDone(t) && !gpWeek(t); }).length; }
+function gpListed(p){ return !!p && !p.deleted_at && (projIsShared(p) || gpOpenUndated(p.id) > 0); }
+function gpProjList(){ return projList().filter(gpListed); }
+function gpFolders(){ return folderMode() ? projList().filter(function(p){ return !gpListed(p); }) : []; }
+function gpSetKind(id, kind){
+  var p = D.projects.get(id); if (!p || !folderMode()) return;
+  var prev = p.kind === 'project' ? 'project' : 'folder'; if (prev === kind) return;
+  if (kind === 'folder'){ var nd = gpOpenUndated(id); if (nd){ toast('Schedule or archive its ' + nd + (nd === 1 ? ' task' : ' tasks') + ' with no date first.', {kind: 'error'}); return false; } }
+  setFields('projects', id, {kind: kind}, projLabel(p));
+  if (kind === 'project') GP.proj = id; else if (GP.proj === id) GP.proj = null;
+  writeHash(true); invalidate('projects', 'board', 'person', 'cal');
+  toast((kind === 'project' ? 'Added ' + quote(projLabel(p)) + ' to Projects.' : 'Took ' + quote(projLabel(p)) + ' off Projects. It stays a folder.'), {action: {label: 'Undo', fn: function(){
+    setFields('projects', id, {kind: prev}, projLabel(p)); if (prev === 'project') GP.proj = id; writeHash(true); invalidate('projects', 'board', 'person', 'cal'); announce('Undone');
+  }}});
+  return true;
+}
 function gpOwners(t){ return liveAssignees(t.id).map(function(x){ return x.person_id; }); }
 function gpDone(t){ return taskDone(t); }
+/* Existing completion remains authoritative. Never write a column not returned by storage. */
+function gpHasProgress(t){ return !!t && typeof t.project_in_progress === 'boolean'; }
+function gpTaskState(t){ return gpDone(t) ? 'done' : t.project_in_progress ? 'in_progress' : 'not_started'; }
+function gpSetState(id, state){
+  var t = D.tasks.get(id); if (!t || ['not_started', 'in_progress', 'done'].indexOf(state) < 0) return;
+  if (state === 'in_progress' && !gpHasProgress(t)) return;
+  gpSetDone(id, state === 'done');
+  if (state !== 'done' && gpHasProgress(t)) setFields('tasks', id, {project_in_progress: state === 'in_progress'}, taskLabel(t));
+  invalidate('projects');
+}
+function gpStateControl(t){
+  return h('select', {class: 'pj-taskstate', 'data-fk': 'gpstate:' + t.id,
+    'aria-label': 'Status for ' + taskLabel(t), on: {change: function(e){ gpSetState(t.id, e.target.value); }}},
+    [['not_started', 'Not started'], ['in_progress', 'In progress'], ['done', 'Done']].map(function(s){
+      return h('option', {value: s[0], selected: gpTaskState(t) === s[0], disabled: s[0] === 'in_progress' && !gpHasProgress(t)}, s[1]);
+    }));
+}
 function gpRange(a, b){
   if (!validIso(a)) return '';
   var A = isoToDate(a), s = MON_SHORT[A.getMonth()] + ' ' + A.getDate();
@@ -9130,7 +9261,11 @@ function gpNewProject(name){
   var n = String(name || '').replace(/\s+/g, ' ').trim(); if (!n) return null;
   var had = projList().find(function(p){ return projLabel(p).toLowerCase() === n.toLowerCase(); });
   if (had) return had;
-  var p = insertRow('projects', {id: newId('prj_'), team: S.team, name: n, sort: projNextSort()}, n);
+  var row = {id: newId('prj_'), team: S.team, name: n, sort: projNextSort()};
+  if (folderMode()) row.kind = 'project';   // v2.15.2: made on this tab = put on Projects on purpose
+  var p = insertRow('projects', row, n);
+  if (S.projKind === null) whenSaved(function(){   // not known yet whether the column exists: once the save says it does, mark it
+    var r = D.projects.get(p.id); if (folderMode() && r && !r.deleted_at && r.kind !== 'project') setFields('projects', p.id, {kind: 'project'}, n); });
   S.projMine.add(p.id);
   invalidate('projects', 'board', 'person', 'cal');
   return p;
@@ -9184,13 +9319,13 @@ function gpTaskSheet(id, ret){
     var t = D.tasks.get(id); if (!t) { closeSheet(); return h('p', {text: 'This task is gone.'}); }
     var p = projById(t.project_id), wk = gpWeek(t), owners = gpOwners(t);
     var title = h('textarea', {id: 'gpTt', rows: '2', 'data-fk': 'gp:tt', value: t.task, on: {change: function(e){ var v = e.target.value.replace(/\s+/g, ' ').trim(); if (v) setFields('tasks', id, {task: v}, v); invalidate('projects'); }}});
-    var note = h('textarea', {id: 'gpTn', rows: '3', 'data-fk': 'gp:tn', value: t.notes || '', on: {change: function(e){ setFields('tasks', id, {notes: e.target.value}, taskLabel(t)); }}});
+
     var secs = (p && p.sections || []).slice(); if (t.section && secs.indexOf(t.section) < 0) secs.push(t.section);
     var sec = secs.length ? h('select', {id: 'gpTs', 'data-fk': 'gp:ts', on: {change: function(e){ setFields('tasks', id, {section: e.target.value}, taskLabel(t)); invalidate('projects'); }}},
       [h('option', {value: ''}, 'No section')].concat(secs.map(function(s){ return h('option', {value: s, selected: s === t.section}, s); }))) : null;
     var done = h('input', {type: 'checkbox', id: 'gpTd', checked: gpDone(t), on: {change: function(e){ gpSetDone(id, e.target.checked); refreshSheet(); }}});
     return h('div', {class: 'gp-form'},
-      gpField('Task', 'gpTt', title), gpField('Note', 'gpTn', note), sec ? gpField('Section', 'gpTs', sec) : null,
+      gpField('Task', 'gpTt', title), gpNotes(t), sec ? gpField('Section', 'gpTs', sec) : null,
       h('div', {class: 'gp-f'}, h('span', {class: 'gp-l', text: 'Who'}),
         h('div', {class: 'gp-row'}, h('span', {class: 'gp-v', text: owners.length ? owners.map(personName).join(', ') : 'No owner'}),
           h('button', {type: 'button', 'data-fk': 'gp:who', on: {click: function(){ assignPicker(D.tasks.get(id)); }}}, owners.length ? 'Change' : 'Assign'))),
@@ -9204,6 +9339,55 @@ function gpTaskSheet(id, ret){
   };
   openSheet({title: 'Task', returnTo: ret, body: draw, refresh: function(){ var b = $('#sheet .sh-body'); if (b && !isTexty(document.activeElement)) b.replaceChildren(draw()); }});
 }
+// Keep the original plain text for the board, My tasks and older clients.
+function gpNotes(t){
+  var entries = (t.project_notes || []).slice();
+  if ((t.notes || '').trim()) entries.unshift(['original', t.notes]);
+  var box = h('div', {class: 'pj-notes'});
+  entries.forEach(function(pair, i){
+    var key = pair[0], value = pair[1], label = ' note ' + (i + 1) + ' for ' + taskLabel(t);
+    box.append(h('div', {class: 'pj-entry'},
+      h('button', {type: 'button', class: 'pj-note has-note', 'aria-label': 'Edit' + label, 'aria-haspopup': 'dialog',
+        on: {click: function(e){ gpNoteSheet(t, key, value, e.currentTarget); }}}, h('span', {text: value})),
+      h('button', {type: 'button', class: 'pj-delete danger-link', 'aria-label': 'Delete' + label, 'aria-haspopup': 'dialog',
+        on: {click: async function(){
+          if (await confirmBox({title: 'Delete note ' + (i + 1) + '?', body: value, danger: true, ok: 'Delete note'})){
+            if (gpChangeNote(t, key, value, '')) refreshSheet();
+          }
+        }}}, 'Delete')));
+  });
+  box.append(h('button', {type: 'button', class: 'pj-note pj-addnote', 'aria-label': 'Add note for ' + taskLabel(t), 'aria-haspopup': 'dialog',
+    on: {click: function(e){ gpNoteSheet(t, null, '', e.currentTarget); }}}, '+ Add note'));
+  return box;
+}
+function gpChangeNote(t, key, initial, value){
+  var cur = D.tasks.get(t.id), stale = function(){ toast('Task or note changed. Reopen it to try again.', {kind: 'error'}); return false; };
+  if (!gpOn() || !S.session || !cur || cur.team !== S.team || cur.deleted_at || !cur.project_id || cur.project_id !== t.project_id) return stale();
+  if (key === 'original' || (!key && !(cur.notes || '').trim() && !(cur.project_notes || []).length)){
+    if (key && cur.notes !== initial) return stale();
+    setFields('tasks', t.id, {notes: value}, taskLabel(cur));
+  } else {
+    var list = (cur.project_notes || []).slice();
+    if (key){
+      var n = list.findIndex(function(p){ return p[0] === key; });
+      if (n < 0 || list[n][1] !== initial) return stale();
+      if (value) list[n] = [key, value]; else list.splice(n, 1);
+    } else list.push([newId('note_'), value]);
+    setFields('tasks', t.id, {project_notes: list}, taskLabel(cur));
+  }
+  invalidate('projects', 'board', 'person'); return true;
+}
+function gpNoteSheet(t, key, initial, ret){
+  var note = h('textarea', {id: 'gpNote', rows: '6', 'data-fk': 'gp:note', value: initial});
+  var form = h('form', {class: 'gp-form', on: {submit: function(e){
+    e.preventDefault();
+    if (!note.value.trim()){ note.focus(); toast('Enter a note first.', {kind: 'error'}); return; }
+    if (note.value === initial || gpChangeNote(t, key, initial, note.value)) closeSheet();
+  }}}, gpField('Notes for ' + taskLabel(t), 'gpNote', note), h('div', {class: 'gp-foot'},
+    h('button', {type: 'button', 'data-fk': 'gp:notecancel', on: {click: closeSheet}}, 'Cancel'),
+    h('button', {type: 'submit', class: 'primary', 'data-fk': 'gp:notesave'}, 'Save')));
+  openSheet({title: initial.trim() ? 'Edit note' : 'Add note', returnTo: ret, focus: '#gpNote', body: form});
+}
 function gpProjectSheet(id, ret){
   var p = id ? D.projects.get(id) : null; if (id && !p) return;
   var name = h('input', {id: 'gpPn', type: 'text', value: p ? p.name : '', autocomplete: 'off'});
@@ -9216,6 +9400,8 @@ function gpProjectSheet(id, ret){
     var n = name.value.replace(/\s+/g, ' ').trim();
     if (!n){ err.textContent = 'Give the project a name.'; err.hidden = false; name.focus(); return; }
     if (hs.value && he.value && he.value < hs.value){ err.textContent = 'The hold ends before it starts.'; err.hidden = false; he.focus(); return; }
+    var clash = !p && folderMode() && projList().find(function(x){ return !gpListed(x) && projLabel(x).toLowerCase() === n.toLowerCase(); });
+    if (clash){ err.textContent = 'There\u2019s already a folder called ' + quote(projLabel(clash)) + '. Use \u201cAdd a folder\u201d to put it on Projects.'; err.hidden = false; name.focus(); return; }   // v2.15.2: never turn someone's folder into a project by name
     var list = secs.value.split('\n').map(function(s){ return s.replace(/\s+/g, ' ').trim(); }).filter(function(s, i, a){ return s && a.indexOf(s) === i; }).slice(0, 20);
     var patch = {name: n, status: status.value, hold_start: hs.value || null, hold_end: he.value || null, owner_id: owner.value || null, sections: list};
     var row = p || gpNewProject(n); if (!row) return;
@@ -9226,8 +9412,20 @@ function gpProjectSheet(id, ret){
     gpField('Name', 'gpPn', name), gpField('Status', 'gpPs', status),
     h('div', {class: 'gp-two'}, gpField('Hold from', 'gpPh1', hs), gpField('Hold to', 'gpPh2', he)),
     gpField('Owner', 'gpPo', owner), gpField('Sections, one per line', 'gpPsec', secs), err,
-    p ? h('div', {class: 'gp-row gp-end'}, h('button', {type: 'button', class: 'danger-link', 'data-fk': 'gp:parch', on: {click: function(){ closeSheet(); gpArchiveProject(p.id); }}}, icon('archive'), h('span', {text: 'Archive project'}))) : null),
+    p ? h('div', {class: 'gp-row gp-end'},
+      folderMode() ? (p.kind === 'project'
+        ? h('button', {type: 'button', 'data-fk': 'gp:pfolder', on: {click: function(){ if (gpSetKind(p.id, 'folder') !== false) closeSheet(); }}}, 'Take off Projects')
+        : h('button', {type: 'button', 'data-fk': 'gp:pkeep', on: {click: function(){ closeSheet(); gpSetKind(p.id, 'project'); }}}, 'Keep on Projects')) : null,
+      h('button', {type: 'button', class: 'danger-link', 'data-fk': 'gp:parch', on: {click: function(){ closeSheet(); gpArchiveProject(p.id); }}}, icon('archive'), h('span', {text: 'Archive project'}))) : null),
     foot: h('div', {class: 'gp-foot'}, save)});
+}
+
+/* v2.15.2: put an existing folder on Projects. Its tasks, dates, people and ticks stay exactly as they are. */
+function gpAddFolderSheet(ret){
+  var fs = gpFolders(); if (!fs.length) return;
+  var sel = h('select', {id: 'gpFold'}, fs.map(function(x){ return h('option', {value: x.id}, projLabel(x)); }));
+  var save = h('button', {type: 'button', class: 'primary', 'data-fk': 'gp:fsave', on: {click: function(){ var id = sel.value; closeSheet(); gpSetKind(id, 'project'); }}}, 'Add to Projects');
+  openSheet({title: 'Add a folder to Projects', returnTo: ret, focus: '#gpFold', body: h('div', {class: 'gp-form'}, gpField('Folder', 'gpFold', sel)), foot: h('div', {class: 'gp-foot'}, save)});
 }
 
 /* ---------- the view ---------- */
@@ -9241,10 +9439,13 @@ function gpRow(t, opts){
   var cb = h('input', {type: 'checkbox', checked: done, 'data-fk': 'gpcb:' + t.id, 'aria-label': 'Done: ' + taskLabel(t), on: {change: function(e){ gpSetDone(t.id, e.target.checked); }}});
   return h('li', {class: 'rtask v25' + (done ? ' done' : ''), 'data-id': t.id},
     h('label', {class: 'rt-cb'}, cb, h('span', {class: 'rt-box', 'aria-hidden': 'true'})),
-    h('button', {type: 'button', class: 'rt-open', 'aria-haspopup': 'dialog', 'data-fk': 'gpo:' + t.id, on: {click: function(e){ gpTaskSheet(t.id, e.currentTarget); }}},
-      h('span', {class: 'rt-tx', text: taskLabel(t)}), h('span', {class: 'rt-meta'}, parts)),
-    h('button', {type: 'button', class: 'rt-act', 'data-fk': 'gps:' + t.id, 'aria-haspopup': 'dialog', 'aria-label': (wk ? 'Change date: ' : 'Schedule: ') + taskLabel(t),
-      on: {click: function(e){ gpScheduleSheet(t.id, e.currentTarget); }}}, wk ? 'Change' : 'Schedule'));
+    h('div', {class: 'pj-taskbody'},
+      h('button', {type: 'button', class: 'rt-open', 'aria-haspopup': 'dialog', 'data-fk': 'gpo:' + t.id, on: {click: function(e){ gpTaskSheet(t.id, e.currentTarget); }}},
+        h('span', {class: 'rt-tx', text: taskLabel(t)}), h('span', {class: 'rt-meta'}, parts)),
+      gpNotes(t)),
+    h('div', {class: 'pj-taskactions'}, gpStateControl(t),
+      h('button', {type: 'button', class: 'rt-act', 'data-fk': 'gps:' + t.id, 'aria-haspopup': 'dialog', 'aria-label': (wk ? 'Change date: ' : 'Schedule: ') + taskLabel(t),
+        on: {click: function(e){ gpScheduleSheet(t.id, e.currentTarget); }}}, wk ? 'Change' : 'Schedule')));
 }
 function gpSortTasks(list){
   return list.slice().sort(function(a, b){
@@ -9271,8 +9472,8 @@ function gpGroups(p, tasks){
 function gpPickInitial(){
   if (GP.proj && projById(GP.proj)) return;
   var m = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
-  if (m[2] === 'projects'){ if (m[3] && projById(m[3])) GP.proj = m[3]; if (m[4] === 'weeks' || m[4] === 'sections') GP.mode = m[4]; }
-  if (!GP.proj || !projById(GP.proj)){ var l = projList(); GP.proj = l.length ? l[0].id : null; }
+  if (m[2] === 'projects'){ if (m[3] && gpListed(projById(m[3]))) GP.proj = m[3]; if (m[4] === 'weeks' || m[4] === 'sections') GP.mode = m[4]; }
+  if (!GP.proj || !gpListed(projById(GP.proj))){ var l = gpProjList(); GP.proj = l.length ? l[0].id : null; }
 }
 function gpGo(id, mode){ if (id !== undefined) GP.proj = id; if (mode) GP.mode = mode; writeHash(); invalidate('projects'); }
 RENDER.projects = function(){
@@ -9281,22 +9482,24 @@ RENDER.projects = function(){
   if (GP.loaded !== S.team && !GP.busy && !GP.err) gpLoad();
   gpPickInitial();
   var ae = document.activeElement, fk = ae && ae.dataset ? ae.dataset.fk : null, addVal = $('#gpAdd') ? $('#gpAdd').value : GP.draft;
-  var list = projList(), p = projById(GP.proj), mgr = gpCanManage();
+  var list = gpProjList(), p = gpListed(projById(GP.proj)) ? projById(GP.proj) : null, mgr = gpCanManage();
+  var arch = GP.arch.filter(projIsShared), folders = mgr ? gpFolders() : [];   // v2.15.2: folders are not projects, archived or not
   var nav = h('nav', {class: 'pj-nav', 'aria-label': 'Projects'},
     h('ul', {class: 'pj-list'}, list.map(function(x){
       return h('li', null, h('button', {type: 'button', class: 'pj-item', 'data-fk': 'pj:' + x.id, 'aria-current': p && x.id === p.id ? 'true' : 'false', on: {click: function(){ gpGo(x.id); }}},
         h('b', {text: projLabel(x)}), h('span', {text: gpLine(x)})));
     })),
     mgr ? h('button', {type: 'button', class: 'pj-newbtn', 'data-fk': 'pj:new', on: {click: function(e){ gpProjectSheet(null, e.currentTarget); }}}, icon('plus'), h('span', {text: 'New project'})) : null,
-    mgr && GP.arch.length ? h('div', {class: 'pj-arch'},
+    folders.length ? h('button', {type: 'button', class: 'pj-newbtn', 'data-fk': 'pj:addfolder', 'aria-haspopup': 'dialog', on: {click: function(e){ gpAddFolderSheet(e.currentTarget); }}}, icon('plus'), h('span', {text: 'Add a folder'})) : null,
+    mgr && arch.length ? h('div', {class: 'pj-arch'},
       h('button', {type: 'button', class: 'pg-head', 'aria-expanded': GP.archOpen ? 'true' : 'false', 'data-fk': 'pj:archfold', on: {click: function(){ GP.archOpen = !GP.archOpen; invalidate('projects'); }}},
-        h('span', {text: 'Archived projects (' + GP.arch.length + ')'})),
-      GP.archOpen ? h('ul', {class: 'pj-list'}, GP.arch.map(function(x){
+        h('span', {text: 'Archived projects (' + arch.length + ')'})),
+      GP.archOpen ? h('ul', {class: 'pj-list'}, arch.map(function(x){
         return h('li', {class: 'pj-archrow'}, h('span', {text: projLabel(x)}), h('button', {type: 'button', 'data-fk': 'pj:rest:' + x.id, on: {click: function(){ gpRestoreProject(x); }}}, 'Restore'));
       })) : null) : null);
   var pick = h('div', {class: 'pj-pick'}, h('label', {class: 'sr-only', for: 'gpPick', text: 'Project'}),
-    h('select', {id: 'gpPick', 'data-fk': 'pj:pick', on: {change: function(e){ if (e.target.value === '+new'){ e.target.value = p ? p.id : ''; gpProjectSheet(null, e.target); return; } gpGo(e.target.value); }}},
-      list.map(function(x){ return h('option', {value: x.id, selected: p && x.id === p.id}, projLabel(x) + ' · ' + gpLine(x)); }).concat(mgr ? [h('option', {value: '+new'}, '+ New project…')] : [])));
+    h('select', {id: 'gpPick', 'data-fk': 'pj:pick', on: {change: function(e){ if (e.target.value === '+new'){ e.target.value = p ? p.id : ''; gpProjectSheet(null, e.target); return; } if (e.target.value === '+folder'){ e.target.value = p ? p.id : ''; gpAddFolderSheet(e.target); return; } gpGo(e.target.value); }}},
+      list.map(function(x){ return h('option', {value: x.id, selected: p && x.id === p.id}, projLabel(x) + ' · ' + gpLine(x)); }).concat(mgr ? [h('option', {value: '+new'}, '+ New project…')] : [], folders.length ? [h('option', {value: '+folder'}, '+ Add a folder…')] : [])));
   var main = h('div', {class: 'pj-main'});
   if (GP.err && GP.loaded !== S.team){
     main.append(h('p', {class: 'err', role: 'alert', text: 'Couldn’t load the projects. Check your connection.'}), h('button', {type: 'button', on: {click: function(){ GP.err = null; gpLoad(); }}}, 'Try again'));
@@ -9883,7 +10086,7 @@ function resetData(){
   S.sharedLoaded = false; S.sharedError = null; S.weekLoaded = null; S.monthLoaded = null; S.weekError = null; S.monthError = null; S.monthLoading = null;
   S.hist = null; S.histErr = null; S.histMore = false; S.histNames = {tasks: {}, shifts: {}, programs: {}}; S.person = null; S.buffer = []; S.noteOpen = null; S.copying = false;
   S.shiftMonths = new Set(); S.shiftLoading = new Set(); pvReset(); D.oh = new Map();
-  S.projMine = new Set(); S.projHist = null; S.ptAt = 0;   // v2.12.0
+  S.projMine = new Set(); S.projHist = null; S.ptAt = 0; S.projKind = null;   // v2.15.2   // v2.12.0
   srchReset();   // v2.14.0
   gpReset();   // v2.15.0
   poIds.clear(); S.tplOpen = new Set(); S.tplQuery = '';
@@ -9999,7 +10202,8 @@ window.__rootspa = {S: S, D: D, Q: Q, sb: sb, go: go, version: BUILD,
      projsFor: projsFor, isOverdue: isOverdue, srch: SRCH,
      repMakeNow: repMakeNow, repDatesIn: repDatesIn, repWindow: repWindow, repOnList: repOnList,
      watchersOf: watchersOf, progWatchersOf: progWatchersOf, isWatchingTask: isWatchingTask, pvWatching: pvWatching, watchMe: watchMe,
-     gp: GP, gpOn: gpOn, gpLoad: gpLoad, gpTasks: gpTasks, gpWeek: gpWeek, gpGroups: gpGroups, gpSchedule: gpSchedule, gpUnschedule: gpUnschedule}};   // v2.15.0 Grove Projects (probes)   // v2.14.5: program watchers (read-only probes)   // v2.14.1: repeating tasks made now (probes)   // v2.12.0: per-person Project list + overdue rule (read-only probes)   // v2.10.0: My tasks day columns (read-only probes)
+     gp: GP, gpOn: gpOn, gpLoad: gpLoad, folderMode: folderMode, gpListed: gpListed, gpProjList: gpProjList,   // v2.15.2 probes
+      gpTasks: gpTasks, gpWeek: gpWeek, gpGroups: gpGroups, gpSchedule: gpSchedule, gpUnschedule: gpUnschedule}};   // v2.15.0 Grove Projects (probes)   // v2.14.5: program watchers (read-only probes)   // v2.14.1: repeating tasks made now (probes)   // v2.12.0: per-person Project list + overdue rule (read-only probes)   // v2.10.0: My tasks day columns (read-only probes)
 })();
 
 </script>
