@@ -1121,6 +1121,12 @@ a.tplflow{position:absolute;top:0;right:14px;height:48px;display:flex;align-item
 #v-shifts.v26 .s-lead-btn .ic{width:14px;height:14px;flex:none}
 @media (max-width:767px){ #v-shifts.v26 .shift.v26.has-lead > .s-lead{padding-left:calc(3.75rem + 8px)} }
 @media (max-width:380px){ #v-shifts.v26 .shift.v26.has-lead > .s-lead{padding-left:calc(3.6rem + 8px)} }
+/* Phone text leads: keep both title lines and use the space below the time for arrival and room. */
+@media (max-width:767px){
+  #v-shifts.v26 .shift.v26.has-lead:has(.s-lead-t) > .s-open{padding-block:2px 0;align-content:center}
+  #v-shifts.v26 .shift.v26.has-lead:has(.s-lead-t) .s-meta:has(.s-arr){margin-inline-start:calc(-3.6rem - 8px);gap:4px}
+  #v-shifts.v26 .shift.v26.has-lead > .s-lead:has(.s-lead-t){padding-bottom:1px}
+}
 @media (min-width:1024px){
   #v-shifts.v26:has(.shift.has-lead) .shift.v26{grid-template-columns:minmax(0,1fr) 8.75rem 8.75rem}   /* every row keeps the same PA-status column */
   #v-shifts.v26 .shift.v26.has-lead{grid-template-rows:auto}
@@ -1903,10 +1909,20 @@ li.shift:active:not(:has(:is(button,a,label,input,select,summary):active)){box-s
 @media (pointer:coarse){ .rt-act,.pj-seg button{min-height:44px} }
 
 /* #682 Projects only: preserve read-first rows, with notes beneath each task. */
+@media (max-width:767px),(pointer:coarse){
+  #v-projects input[type="checkbox"][data-fk^="gpcb:"]{font-size:16px}
+}
 #v-projects .pj-taskbody{flex:1;min-width:0}
 #v-projects .pj-taskbody .rt-open{width:100%;min-height:44px}
 #v-projects .pj-note{display:block;width:100%;min-height:44px;padding:6px 8px 6px 2px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;border:0;border-radius:var(--r-field,8px);background:transparent;color:var(--muted);font:400 14px/1.45 var(--font-sans);cursor:pointer}
 #v-projects .pj-note:hover{background:var(--hover);color:var(--ink)}
+.pj-notes,.pj-notes button{min-width:0;overflow-wrap:anywhere}
+.pj-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;max-width:34rem;gap:4px}
+.pj-notes button.pj-delete{border:0;background:transparent;color:var(--muted);padding:4px 8px;font-size:14px}
+.pj-notes button.pj-delete:hover{background:var(--hover);color:var(--ink)}
+.pj-entry .pj-delete,.pj-notes .pj-note{min-height:44px;min-width:44px}
+#sheet .pj-notes .pj-note{white-space:pre-wrap;text-align:left;background:transparent;color:var(--ink);border:0}
+#confirmDlg .sh-body p{overflow-wrap:anywhere;white-space:pre-wrap}
 #v-projects .pj-taskactions{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:4px;width:136px;min-width:0;margin-right:8px}
 .pj-taskstate{box-sizing:border-box;max-width:100%;min-height:44px;font:500 14px var(--font-sans);color:var(--ink);background:var(--white);border:1px solid var(--line2);border-radius:var(--r-field,8px);padding:6px 8px}
 #v-projects .pj-taskactions .rt-act{align-self:stretch;margin:0;min-height:44px}
@@ -2547,10 +2563,26 @@ async function run(batch){
 function tsKey(s){ if (!s) return ''; var m = String(s).match(/\.(\d+)/); return Math.floor(tsMs(s) / 1000) + '.' + ((m ? m[1] : '') + '000000').slice(0, 6); }
 function cfNorm(f, v){ if (f === 'deleted_at') return !!v; return v == null ? '' : v; }
 function sameVal(f, a, b){ a = cfNorm(f, a); b = cfNorm(f, b); if (typeof a === 'boolean' || typeof b === 'boolean') return !!a === !!b; return same(a, b); }
+// Merge by stable ID. Even Keep mine must retain unrelated remote edits and additions.
+function mergeNotes(base, mine, theirs, patch, conflicts){
+  var before = new Map(base || []), local = new Map(mine), remote = new Map(theirs || []), disputed = [];
+  new Set(Array.from(before.keys()).concat(Array.from(local.keys()))).forEach(function(id){
+    if (local.get(id) === before.get(id) || local.get(id) === remote.get(id)) return;
+    if (remote.get(id) !== before.get(id)) disputed.push(id);
+    else if (local.has(id)) remote.set(id, local.get(id)); else remote.delete(id);
+  });
+  var merged = Array.from(remote);
+  if (!same(merged, theirs || [])) patch.project_notes = merged;
+  if (disputed.length){
+    disputed.forEach(function(id){ if (local.has(id)) remote.set(id, local.get(id)); else remote.delete(id); });
+    conflicts.push({field: 'project_notes', mine: Array.from(remote), theirs: merged});
+  }
+}
 function mergePlan(o, srv){
   var patch = {}, conflicts = [];
   for (var f in o.patch){
     var mine = o.patch[f], theirs = srv[f], hasBase = !!o.prev && (f in o.prev), base = hasBase ? o.prev[f] : undefined;
+    if (f === 'project_notes'){ mergeNotes(base, mine, theirs, patch, conflicts); continue; }
     if (sameVal(f, theirs, mine)) continue;                                   // already there
     if (!hasBase || sameVal(f, theirs, base)){ patch[f] = mine; continue; }    // only this device changed it
     if (sameVal(f, mine, base)) continue;                                     // changed back here: theirs stays
@@ -2562,8 +2594,16 @@ function mergePlan(o, srv){
 async function runUpdate(o){
   var t = o.table, m = matchOf(t, o.key), r;
   var base = o.base_at;   // a live update may move o.base_at while this is in flight
-  if (base){
-    r = await sb.from(t).update(o.patch).match(m).eq('updated_at', base).select();
+  var noteWrite = t === 'tasks' && ('project_notes' in o.patch || 'notes' in o.patch);
+  // Ordinary, unarchived non-project tasks retain the original single-request save.
+  // Confirm both conditions on the server in the same swap. Project notes always merge below.
+  var localTask = noteWrite && D.tasks.get(o.key);
+  var plainNote = localTask && localTask.project_id === null && !localTask.deleted_at &&
+    'notes' in o.patch && Object.keys(o.patch).length === 1;
+  if (base && (!noteWrite || plainNote)){
+    var swap = sb.from(t).update(o.patch).match(m).eq('updated_at', base);
+    if (plainNote) swap = swap.is('project_id', null).is('deleted_at', null);
+    r = await swap.select();
     if (r.error) return r;
     if (Array.isArray(r.data) && r.data.length){ r.casFrom = base; return r; }
   }
@@ -2573,6 +2613,7 @@ async function runUpdate(o){
     var cur = await sb.from(t).select('*').match(m).maybeSingle();
     if (cur.error) return cur;
     if (!cur.data) return {error: {message: 'not found', code: 'NOROW'}, status: 404, data: null};
+    if (noteWrite && cur.data.deleted_at && !('deleted_at' in o.patch)) return {error: {message: 'Task archived', code: 'NOROW'}, status: 404, data: null};
     // the swap found nothing, yet nobody wrote in between: the update itself was refused (as before R-01)
     if (seen !== null && tsKey(cur.data.updated_at) === seen) return {error: {message: 'not found', code: 'NOROW'}, status: 404, data: null};
     seen = tsKey(cur.data.updated_at);
@@ -2810,6 +2851,7 @@ function addConflicts(op, list, srv, team){
   CF.items = items; CF.hide = false; cfSave(); cfRender(true); updateSaveState();
 }
 function cfShow(v, field){
+  if (field === 'project_notes' && Array.isArray(v)) return v.map(function(p){ return p[1]; }).join('\n') || '(empty)';
   if (v == null || v === '' || (Array.isArray(v) && !v.length)) return '(empty)';
   if (field === 'program_id'){ var p = D.programs.get(v); return p ? (p.name || 'another program') : 'another program'; }
   if (field === 'lead_ids' && Array.isArray(v)) return v.map(personName).join(', ');
@@ -3167,6 +3209,7 @@ function mergeRow(t, key, inc){
   return changed;
 }
 function invalidateFor(t){
+  if (t === 'tasks' && S.tab === 'projects') invalidate('projects');
   if (t === 'programs' || t === 'tasks' || t === 'task_people' || t === 'task_watchers' || t === 'program_watchers') invalidate('board', 'person', 'cal', 'pas');
   else if (t === 'people') invalidate('board', 'person', 'shifts', 'master', 'settings', 'cal', 'pas');
   else if (t === 'templates') invalidate('master', 'board', 'cal');
@@ -7295,6 +7338,48 @@ var RESTORABLE = {people: 1, templates: 1, links: 1, programs: 1, tasks: 1, task
 /* Restore undoes that one change: for an edit, only the fields that change touched are put back,
    so later edits to the same row (a tick, a note) are kept (review M6). Removed assignments and
    anything else go through the database's restore_row. */
+function historyNoteMap(list){
+  if (!Array.isArray(list)) return null;
+  var map = new Map();
+  for (var pair of list){
+    if (!Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== 'string' || !pair[0] || map.has(pair[0]) || typeof pair[1] !== 'string') return null;
+    map.set(pair[0], pair[1]);
+  }
+  return map;
+}
+// Only reverse IDs changed by this entry. Revalidate the entire inverse on every lost swap.
+async function undoTaskNotes(e, patch){
+  var stale = {stale: true}, team = S.team, id = e.old.id;
+  function busy(){ return S.team !== team || Q.items.some(function(o){ return o.table === 'tasks' && o.key === id; }); }
+  if (!id || e.new.id !== id || !team || team !== e.old.team || team !== e.new.team || !navigator.onLine) return stale;
+  var filter = {id: id, team: team};
+  for (var attempt = 0; attempt < 4; attempt++){
+    if (busy()) return stale;
+    var cur = await sb.from('tasks').select('*').match(filter).maybeSingle();
+    if (cur.error) return cur;
+    var row = cur.data, next = Object.assign({}, patch);
+    if (!row || !row.updated_at || busy() || row.deleted_at !== e.new.deleted_at || row.project_id !== e.new.project_id) return stale;
+    for (var field in next){
+      if (!(field in e.old) || (field !== 'project_notes' && !same(row[field], e.new[field]))) return stale;
+    }
+    if ('project_notes' in next){
+      var before = historyNoteMap(e.old.project_notes), after = historyNoteMap(e.new.project_notes), live = historyNoteMap(row.project_notes);
+      if (!before || !after || !live) return stale;
+      var touched = false;
+      for (var key of new Set(Array.from(before.keys()).concat(Array.from(after.keys())))){
+        if (before.get(key) === after.get(key)) continue;
+        if (live.get(key) !== after.get(key)) return stale;
+        touched = true;
+        if (before.has(key)) live.set(key, before.get(key)); else live.delete(key);
+      }
+      if (!touched) return stale;
+      next.project_notes = Array.from(live);
+    }
+    var saved = await sb.from('tasks').update(next).match(filter).eq('updated_at', row.updated_at).select();
+    if (saved.error || (saved.data && saved.data.length)) return saved;
+  }
+  return stale;
+}
 async function restoreEntry(e, btn){
   btn.disabled = true;
   flushAllPend();
@@ -7304,7 +7389,11 @@ async function restoreEntry(e, btn){
     ch.forEach(function(k){ if (k !== 'id' && k !== 'team') patch[k] = e.old[k]; });
     if (!ch.length){ btn.disabled = false; return; }
     var m = {}; T[e.tbl].pk.forEach(function(k){ m[k] = e.old[k]; });
-    r = await sb.from(e.tbl).update(patch).match(m).select();
+    if (e.tbl === 'tasks' && ('project_notes' in patch || 'notes' in patch)){
+      try { r = await undoTaskNotes(e, patch); }
+      finally { btn.disabled = false; }
+      if (r.stale){ toast('Could not undo. Check your connection and refresh History to see the latest notes.', {kind: 'error'}); return; }
+    } else r = await sb.from(e.tbl).update(patch).match(m).select();
     if (!r.error && Array.isArray(r.data) && !r.data.length) r = {error: {message: 'not found', code: 'NOROW'}};
   } else {
     r = await sb.rpc('restore_row', {p_history_id: e.id});
@@ -8849,7 +8938,8 @@ function myPasswordSheet(ret){
    teams in GP_TEAMS, the same list the database allows undated tasks on (schema_v2_15_1.sql, tasks_undated_teams()).
    Roots DFW (community) is the real team; Grove/Bloom work lives there. Was: practice teams + staging build only. Projects (name, status, hold dates, sections, owner) are managed
    by admins in the UI; the RLS is unchanged (any member of the team may still write projects), pending Aadil. */
-BUILD = '2.15.3';   // #682 local candidate: Projects notes + per-task state. Not published.
+BUILD = '2.15.4';   // #761 independent project task notes
+
 var GP_TEAMS = ['community', 'qa', 'sandbox'];   // v2.15.1: = public.tasks_undated_teams()
 function gpOn(){ return GP_TEAMS.indexOf(S.team) >= 0; }
 function gpCanManage(){ return isAdmin(); }
@@ -9097,13 +9187,13 @@ function gpTaskSheet(id, ret){
     var t = D.tasks.get(id); if (!t) { closeSheet(); return h('p', {text: 'This task is gone.'}); }
     var p = projById(t.project_id), wk = gpWeek(t), owners = gpOwners(t);
     var title = h('textarea', {id: 'gpTt', rows: '2', 'data-fk': 'gp:tt', value: t.task, on: {change: function(e){ var v = e.target.value.replace(/\s+/g, ' ').trim(); if (v) setFields('tasks', id, {task: v}, v); invalidate('projects'); }}});
-    var note = h('textarea', {id: 'gpTn', rows: '3', 'data-fk': 'gp:tn', value: t.notes || '', on: {change: function(e){ setFields('tasks', id, {notes: e.target.value}, taskLabel(t)); }}});
+
     var secs = (p && p.sections || []).slice(); if (t.section && secs.indexOf(t.section) < 0) secs.push(t.section);
     var sec = secs.length ? h('select', {id: 'gpTs', 'data-fk': 'gp:ts', on: {change: function(e){ setFields('tasks', id, {section: e.target.value}, taskLabel(t)); invalidate('projects'); }}},
       [h('option', {value: ''}, 'No section')].concat(secs.map(function(s){ return h('option', {value: s, selected: s === t.section}, s); }))) : null;
     var done = h('input', {type: 'checkbox', id: 'gpTd', checked: gpDone(t), on: {change: function(e){ gpSetDone(id, e.target.checked); refreshSheet(); }}});
     return h('div', {class: 'gp-form'},
-      gpField('Task', 'gpTt', title), gpField('Note', 'gpTn', note), sec ? gpField('Section', 'gpTs', sec) : null,
+      gpField('Task', 'gpTt', title), gpNotes(t), sec ? gpField('Section', 'gpTs', sec) : null,
       h('div', {class: 'gp-f'}, h('span', {class: 'gp-l', text: 'Who'}),
         h('div', {class: 'gp-row'}, h('span', {class: 'gp-v', text: owners.length ? owners.map(personName).join(', ') : 'No owner'}),
           h('button', {type: 'button', 'data-fk': 'gp:who', on: {click: function(){ assignPicker(D.tasks.get(id)); }}}, owners.length ? 'Change' : 'Assign'))),
@@ -9117,20 +9207,50 @@ function gpTaskSheet(id, ret){
   };
   openSheet({title: 'Task', returnTo: ret, body: draw, refresh: function(){ var b = $('#sheet .sh-body'); if (b && !isTexty(document.activeElement)) b.replaceChildren(draw()); }});
 }
-function gpNoteSheet(id, ret){
-  var t = D.tasks.get(id); if (!t) return;
-  var initial = t.notes || '', baseAt = t.updated_at || null;
+// Keep the original plain text for the board, My tasks and older clients.
+function gpNotes(t){
+  var entries = (t.project_notes || []).slice();
+  if ((t.notes || '').trim()) entries.unshift(['original', t.notes]);
+  var box = h('div', {class: 'pj-notes'});
+  entries.forEach(function(pair, i){
+    var key = pair[0], value = pair[1], label = ' note ' + (i + 1) + ' for ' + taskLabel(t);
+    box.append(h('div', {class: 'pj-entry'},
+      h('button', {type: 'button', class: 'pj-note has-note', 'aria-label': 'Edit' + label, 'aria-haspopup': 'dialog',
+        on: {click: function(e){ gpNoteSheet(t, key, value, e.currentTarget); }}}, h('span', {text: value})),
+      h('button', {type: 'button', class: 'pj-delete danger-link', 'aria-label': 'Delete' + label, 'aria-haspopup': 'dialog',
+        on: {click: async function(){
+          if (await confirmBox({title: 'Delete note ' + (i + 1) + '?', body: value, danger: true, ok: 'Delete note'})){
+            if (gpChangeNote(t, key, value, '')) refreshSheet();
+          }
+        }}}, 'Delete')));
+  });
+  box.append(h('button', {type: 'button', class: 'pj-note pj-addnote', 'aria-label': 'Add note for ' + taskLabel(t), 'aria-haspopup': 'dialog',
+    on: {click: function(e){ gpNoteSheet(t, null, '', e.currentTarget); }}}, '+ Add note'));
+  return box;
+}
+function gpChangeNote(t, key, initial, value){
+  var cur = D.tasks.get(t.id), stale = function(){ toast('Task or note changed. Reopen it to try again.', {kind: 'error'}); return false; };
+  if (!gpOn() || !S.session || !cur || cur.team !== S.team || cur.deleted_at || !cur.project_id || cur.project_id !== t.project_id) return stale();
+  if (key === 'original' || (!key && !(cur.notes || '').trim() && !(cur.project_notes || []).length)){
+    if (key && cur.notes !== initial) return stale();
+    setFields('tasks', t.id, {notes: value}, taskLabel(cur));
+  } else {
+    var list = (cur.project_notes || []).slice();
+    if (key){
+      var n = list.findIndex(function(p){ return p[0] === key; });
+      if (n < 0 || list[n][1] !== initial) return stale();
+      if (value) list[n] = [key, value]; else list.splice(n, 1);
+    } else list.push([newId('note_'), value]);
+    setFields('tasks', t.id, {project_notes: list}, taskLabel(cur));
+  }
+  invalidate('projects', 'board', 'person'); return true;
+}
+function gpNoteSheet(t, key, initial, ret){
   var note = h('textarea', {id: 'gpNote', rows: '6', 'data-fk': 'gp:note', value: initial});
   var form = h('form', {class: 'gp-form', on: {submit: function(e){
     e.preventDefault();
-    var current = D.tasks.get(id);
-    if (!current || current.deleted_at){ toast('This task was archived. Your note has not been saved.', {kind: 'error'}); return; }
-    // Retain the field's original base so the existing compare-and-swap queue catches remote edits.
-    if (note.value !== initial){
-      current.notes = note.value; IX = null;
-      enqueue({kind: 'update', table: 'tasks', key: id, patch: {notes: note.value}, prev: {notes: initial}, label: taskLabel(current), base_at: baseAt});
-    }
-    closeSheet(); invalidate('projects', 'board', 'person');
+    if (!note.value.trim()){ note.focus(); toast('Enter a note first.', {kind: 'error'}); return; }
+    if (note.value === initial || gpChangeNote(t, key, initial, note.value)) closeSheet();
   }}}, gpField('Notes for ' + taskLabel(t), 'gpNote', note), h('div', {class: 'gp-foot'},
     h('button', {type: 'button', 'data-fk': 'gp:notecancel', on: {click: closeSheet}}, 'Cancel'),
     h('button', {type: 'submit', class: 'primary', 'data-fk': 'gp:notesave'}, 'Save')));
@@ -9190,10 +9310,7 @@ function gpRow(t, opts){
     h('div', {class: 'pj-taskbody'},
       h('button', {type: 'button', class: 'rt-open', 'aria-haspopup': 'dialog', 'data-fk': 'gpo:' + t.id, on: {click: function(e){ gpTaskSheet(t.id, e.currentTarget); }}},
         h('span', {class: 'rt-tx', text: taskLabel(t)}), h('span', {class: 'rt-meta'}, parts)),
-      h('button', {type: 'button', class: 'pj-note' + ((t.notes || '').trim() ? ' has-note' : ''), 'data-fk': 'gpnote:' + t.id,
-        'aria-label': ((t.notes || '').trim() ? 'Edit notes for ' : 'Add note for ') + taskLabel(t), 'aria-haspopup': 'dialog',
-        'aria-describedby': (t.notes || '').trim() ? 'gpnote-text-' + t.id : null,
-        on: {click: function(e){ gpNoteSheet(t.id, e.currentTarget); }}}, h('span', {id: 'gpnote-text-' + t.id, text: (t.notes || '').trim() ? t.notes : '+ Add note'}))),
+      gpNotes(t)),
     h('div', {class: 'pj-taskactions'}, gpStateControl(t),
       h('button', {type: 'button', class: 'rt-act', 'data-fk': 'gps:' + t.id, 'aria-haspopup': 'dialog', 'aria-label': (wk ? 'Change date: ' : 'Schedule: ') + taskLabel(t),
         on: {click: function(e){ gpScheduleSheet(t.id, e.currentTarget); }}}, wk ? 'Change' : 'Schedule')));
