@@ -1120,6 +1120,12 @@ a.tplflow{position:absolute;top:0;right:14px;height:48px;display:flex;align-item
 #v-shifts.v26 .s-lead-btn .ic{width:14px;height:14px;flex:none}
 @media (max-width:767px){ #v-shifts.v26 .shift.v26.has-lead > .s-lead{padding-left:calc(3.75rem + 8px)} }
 @media (max-width:380px){ #v-shifts.v26 .shift.v26.has-lead > .s-lead{padding-left:calc(3.6rem + 8px)} }
+/* Phone text leads: keep both title lines and use the space below the time for arrival and room. */
+@media (max-width:767px){
+  #v-shifts.v26 .shift.v26.has-lead:has(.s-lead-t) > .s-open{padding-block:2px 0;align-content:center}
+  #v-shifts.v26 .shift.v26.has-lead:has(.s-lead-t) .s-meta:has(.s-arr){margin-inline-start:calc(-3.6rem - 8px);gap:4px}
+  #v-shifts.v26 .shift.v26.has-lead > .s-lead:has(.s-lead-t){padding-bottom:1px}
+}
 @media (min-width:1024px){
   #v-shifts.v26:has(.shift.has-lead) .shift.v26{grid-template-columns:minmax(0,1fr) 8.75rem 8.75rem}   /* every row keeps the same PA-status column */
   #v-shifts.v26 .shift.v26.has-lead{grid-template-rows:auto}
@@ -1902,6 +1908,9 @@ li.shift:active:not(:has(:is(button,a,label,input,select,summary):active)){box-s
 @media (pointer:coarse){ .rt-act,.pj-seg button{min-height:44px} }
 
 /* #682 Projects only: preserve read-first rows, with notes beneath each task. */
+@media (max-width:767px),(pointer:coarse){
+  #v-projects input[type="checkbox"][data-fk^="gpcb:"]{font-size:16px}
+}
 #v-projects .pj-taskbody{flex:1;min-width:0}
 #v-projects .pj-taskbody .rt-open{width:100%;min-height:44px}
 #v-projects .pj-note{display:block;width:100%;min-height:44px;padding:6px 8px 6px 2px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;border:0;border-radius:var(--r-field,8px);background:transparent;color:var(--muted);font:400 14px/1.45 var(--font-sans);cursor:pointer}
@@ -1925,6 +1934,97 @@ li.shift:active:not(:has(:is(button,a,label,input,select,summary):active)){box-s
   #v-projects .pj-taskactions{grid-column:2;width:auto;flex-direction:row;margin:4px 8px 8px 0}
   #v-projects .pj-taskactions .pj-taskstate,#v-projects .pj-taskactions .rt-act{flex:1;min-width:0}
   #v-projects .pj-note{font-size:14px}
+}
+
+/* #856. Roots staging Base.rmn_phvf: component roles, not marketing layout. */
+:root{
+  --roots-white:#efeee9;
+  --event-action:#3f6b2a; --event-action-hover:#355c23;
+  --event-secondary-ink:#2f5320; --event-focus:#a9c98f;
+  --btn-edge-shade:rgba(0,0,0,.3); --radius-btn:10px;
+  --r-card:var(--radius-md); --r-inner:var(--radius-thumb); --r-field:var(--radius-md);
+  --r:var(--r-card); --tap:44px;
+  --muted:#53574d; --tint-2:#e5e9dd; --hover:#e3e9dc;
+  --shadow-1:none; --shadow-2:none; --shadow:none;
+}
+/* Preserve the compact type scale, current column widths and wrapped row limits. */
+body{background-color:var(--surface);color:var(--ink)}
+h1,h2,h3,.pj-item b,.rt-tx,.s-title{font-weight:600}
+.pj-sech,.pj-item b,.pj-head h2,.view-head h2{color:var(--heading)}
+.pj-item,.pj-item:hover,.pj-item[aria-current=true],.pgroup,.pv-day,.pj-main .pv-add,
+.login-card,.panel,.card,.day:not(.chip),.notes-card,.tlist,.whodo,.rday,.ag-day{
+  border-radius:var(--r-card);box-shadow:none
+}
+.pj-item,.pgroup,.pj-main .pv-add,.rtask,.pv-day{border-color:var(--line)}
+.pj-item[aria-current=true]{background:var(--tint-2);border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
+.pj-item:hover{border-color:var(--action);color:var(--heading)}
+.rtile:not(.compact),.rtask,.pj-task,.pj-note.has-note,.pv-add,.whodo-row,.ev-sec .tasks{border-radius:var(--r-inner)}
+.rtask .rt-open,.rtask .pj-note,.rtask .rt-cb,.pj-addnote{border-radius:var(--radius-sm)}
+/* Actions have an edge. Selection controls remain a distinct, flat group. */
+button,.btn,button.take,select.pill-sel,.cal-filter,.rt-act,.pj-main .pv-add .pv-addbtn,
+button.primary,.view-head button:not(.icon),.su-me,.pj-edit,.pj-newbtn,.pv-addbtn{
+  border-radius:var(--radius-btn)
+}
+button.primary,.btn.primary,button.danger,.pj-edit,.pj-newbtn,.rt-act,button.take,
+button:not([class]):not(.seg button):not(.cal__chips button){min-height:44px;border-bottom-width:3px}
+button.primary,.btn.primary,button.danger{border-bottom-color:var(--btn-edge-shade);background-clip:border-box}
+.pj-edit,.pj-newbtn,.rt-act,button.take{font-weight:500;border-color:var(--action)}
+.pj-edit:hover,.pj-newbtn:hover,.rt-act:hover,button.take:hover{background:var(--action);color:var(--on-action);border-bottom-color:var(--btn-edge-shade)}
+button.primary:active:not(:disabled),.pj-newbtn:active,.pj-edit:active,.rt-act:active{border-bottom-width:1px}
+.seg,.cal__chips{border-radius:var(--radius-md)}
+.seg button,.cal__chips .cal__chip{border-radius:var(--radius-thumb);min-height:44px}
+:is(dialog,.panel,.card,.day,.rtile,.rtask,.pv-day,.pj-task,.pgroup,.sday) :is(.chip,.tchip,.chip.day,.seg,.cal__chips,button.icon){border-radius:var(--radius-btn)}
+button.icon,.icon.btn{border-radius:var(--radius-btn)}
+.view-head > button > .ic:first-child,.su-me > .ic:first-child{margin-left:0}
+.cal-filter,.view-head .cal-filter,.cal-bar .cal-filter{padding-inline:14px;min-height:44px}
+@media(max-width:767px){.view-head .cal-filter,.cal-bar .cal-filter{padding-inline:12px}}
+.cal-filter .cf-chev{margin-left:0}
+.cf-item{padding-inline:10px;min-height:44px}
+#v-shifts.v26 .sh-seg button,#v-shifts.v26 .shifts-head .pill-sel,#v-shifts.v26 .sh-add,
+#v-shifts.v26 .s-lead-btn,.va-seg button{min-height:44px;border-radius:var(--radius-btn)}
+/* Preserve compact mouse toolbar metrics. The transparent hit area extends
+   into the existing top and bottom gutter without moving adjacent controls. */
+@media(min-width:768px) and (not (pointer:coarse)){
+  #v-shifts.v26 .sh-seg button,#v-shifts.v26 .sh-add{min-height:36px;position:relative}
+  #v-shifts.v26 .sh-seg button::after,#v-shifts.v26 .sh-add::after{content:"";position:absolute;inset:-4px 0}
+  #v-shifts.v26 .sh-add::after{inset:-5px -1px}
+}
+.wk-pick{padding-inline:12px;min-height:44px;border-radius:var(--radius-btn)}
+main.main,#main{border-radius:var(--r-card)}
+.pj-tag,.pj-status{border-radius:var(--r-tag)}
+.who-grid button .av,.chip .av{border-radius:var(--radius-btn)}
+.rtask .rt-open,#v-projects .pj-note{padding-inline:5px}
+.pj-main .pv-add .pv-addbtn{font-weight:500}
+select#gpPick,select#gpAddSec,#sheet select:not(.pill-sel):not(.su-sel){
+  appearance:auto;background-image:none;padding-inline:10px;text-overflow:ellipsis
+}
+button .ic,.btn .ic{vertical-align:middle;align-self:center}
+/* Full-size inputs follow rt-input. Inside a 12px tile, corners step down. */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select:not(.pill-sel){
+  border-radius:var(--r-field);border-color:var(--line-strong);background-color:var(--surface-raised);color:var(--ink)
+}
+:is(.rtile,.rtask,.pv-add,.pj-task,.day,.ev-sec,.panel,.sheet,.tlist,.card,.pgroup,.shifts,.login-card){--r-field:var(--radius-btn)}
+select.pj-taskstate,.pj-taskactions .pj-taskstate{border-radius:var(--radius-btn);border-color:var(--line-strong)}
+/* The active signup button matches the event detail CTA, not the calendar tag. */
+#v-shifts.v26 button.s-signup,button.primary.su-me,button.su-me,.sh-sheet button.su-me{
+  min-height:44px; border:0; border-bottom:3px solid var(--btn-edge-shade);
+  border-radius:var(--radius-btn); padding:0 14px; background:var(--event-action);
+  color:var(--white); font:500 14px/1.2 var(--font-sans); gap:6px; opacity:1
+}
+@media (hover:hover){
+  #v-shifts.v26 button.s-signup:hover,button.su-me:hover,.sh-sheet button.su-me:hover{background:var(--event-action-hover);color:white;opacity:1}
+}
+#v-shifts.v26 button.s-signup:active,button.su-me:active{border-bottom-width:1px}
+button.su-me:disabled{opacity:.45}
+html :is(button,a[href],select,input,textarea,summary,[role=button]):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+html .hdr :is(button,a[href]):focus-visible{outline-color:var(--white)}
+html #v-shifts.v26 button.s-signup:focus-visible,html button.su-me:focus-visible{outline:3px solid var(--event-focus);outline-offset:2px;box-shadow:0 0 0 2px var(--action)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+@media (forced-colors:active){
+  #v-shifts.v26 button.s-signup,button.su-me{border:1px solid ButtonText;border-bottom-width:3px}
+  html :focus-visible{outline-color:Highlight!important}
 }
 
 </style>
@@ -2780,8 +2880,15 @@ async function runUpdate(o){
   var t = o.table, m = matchOf(t, o.key), r;
   var base = o.base_at;   // a live update may move o.base_at while this is in flight
   var noteWrite = t === 'tasks' && ('project_notes' in o.patch || 'notes' in o.patch);
-  if (base && !noteWrite){
-    r = await sb.from(t).update(o.patch).match(m).eq('updated_at', base).select();
+  // Ordinary, unarchived non-project tasks retain the original single-request save.
+  // Confirm both conditions on the server in the same swap. Project notes always merge below.
+  var localTask = noteWrite && D.tasks.get(o.key);
+  var plainNote = localTask && localTask.project_id === null && !localTask.deleted_at &&
+    'notes' in o.patch && Object.keys(o.patch).length === 1;
+  if (base && (!noteWrite || plainNote)){
+    var swap = sb.from(t).update(o.patch).match(m).eq('updated_at', base);
+    if (plainNote) swap = swap.is('project_id', null).is('deleted_at', null);
+    r = await swap.select();
     if (r.error) return r;
     if (Array.isArray(r.data) && r.data.length){ r.casFrom = base; return r; }
   }
@@ -7516,6 +7623,48 @@ var RESTORABLE = {people: 1, templates: 1, links: 1, programs: 1, tasks: 1, task
 /* Restore undoes that one change: for an edit, only the fields that change touched are put back,
    so later edits to the same row (a tick, a note) are kept (review M6). Removed assignments and
    anything else go through the database's restore_row. */
+function historyNoteMap(list){
+  if (!Array.isArray(list)) return null;
+  var map = new Map();
+  for (var pair of list){
+    if (!Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== 'string' || !pair[0] || map.has(pair[0]) || typeof pair[1] !== 'string') return null;
+    map.set(pair[0], pair[1]);
+  }
+  return map;
+}
+// Only reverse IDs changed by this entry. Revalidate the entire inverse on every lost swap.
+async function undoTaskNotes(e, patch){
+  var stale = {stale: true}, team = S.team, id = e.old.id;
+  function busy(){ return S.team !== team || Q.items.some(function(o){ return o.table === 'tasks' && o.key === id; }); }
+  if (!id || e.new.id !== id || !team || team !== e.old.team || team !== e.new.team || !navigator.onLine) return stale;
+  var filter = {id: id, team: team};
+  for (var attempt = 0; attempt < 4; attempt++){
+    if (busy()) return stale;
+    var cur = await sb.from('tasks').select('*').match(filter).maybeSingle();
+    if (cur.error) return cur;
+    var row = cur.data, next = Object.assign({}, patch);
+    if (!row || !row.updated_at || busy() || row.deleted_at !== e.new.deleted_at || row.project_id !== e.new.project_id) return stale;
+    for (var field in next){
+      if (!(field in e.old) || (field !== 'project_notes' && !same(row[field], e.new[field]))) return stale;
+    }
+    if ('project_notes' in next){
+      var before = historyNoteMap(e.old.project_notes), after = historyNoteMap(e.new.project_notes), live = historyNoteMap(row.project_notes);
+      if (!before || !after || !live) return stale;
+      var touched = false;
+      for (var key of new Set(Array.from(before.keys()).concat(Array.from(after.keys())))){
+        if (before.get(key) === after.get(key)) continue;
+        if (live.get(key) !== after.get(key)) return stale;
+        touched = true;
+        if (before.has(key)) live.set(key, before.get(key)); else live.delete(key);
+      }
+      if (!touched) return stale;
+      next.project_notes = Array.from(live);
+    }
+    var saved = await sb.from('tasks').update(next).match(filter).eq('updated_at', row.updated_at).select();
+    if (saved.error || (saved.data && saved.data.length)) return saved;
+  }
+  return stale;
+}
 async function restoreEntry(e, btn){
   btn.disabled = true;
   flushAllPend();
@@ -7525,7 +7674,11 @@ async function restoreEntry(e, btn){
     ch.forEach(function(k){ if (k !== 'id' && k !== 'team') patch[k] = e.old[k]; });
     if (!ch.length){ btn.disabled = false; return; }
     var m = {}; T[e.tbl].pk.forEach(function(k){ m[k] = e.old[k]; });
-    r = await sb.from(e.tbl).update(patch).match(m).select();
+    if (e.tbl === 'tasks' && ('project_notes' in patch || 'notes' in patch)){
+      try { r = await undoTaskNotes(e, patch); }
+      finally { btn.disabled = false; }
+      if (r.stale){ toast('Could not undo. Check your connection and refresh History to see the latest notes.', {kind: 'error'}); return; }
+    } else r = await sb.from(e.tbl).update(patch).match(m).select();
     if (!r.error && Array.isArray(r.data) && !r.data.length) r = {error: {message: 'not found', code: 'NOROW'}};
   } else {
     r = await sb.rpc('restore_row', {p_history_id: e.id});
