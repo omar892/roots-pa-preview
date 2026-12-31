@@ -7569,10 +7569,16 @@ function calPairs(){
   if (!X.calPairs) X.calPairs = S.weekLoaded === S.week ? pairWeek(eventsIn(S.week, addDays(S.week, 6)), weekPrograms()) : {byEv: new Map(), byProg: new Map()};
   return X.calPairs;
 }
+function calendarTemplateKey(name){
+  var key = String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  // Explicit alias documented in the Roots PA Calendar brief v2.2.
+  return key === 'f&b' ? 'fajr & breakfast' : key;
+}
 function templateFor(s){
-  var best = null, bs = 0;
-  activeTemplates().forEach(function(t){ if (!(t.name || '').trim()) return; var sc = matchScore(s.program, t.name); if (sc >= 0.8 && sc > bs){ best = t; bs = sc; } });
-  return best;
+  var key = calendarTemplateKey(s.program);
+  if (!key || key === 'bloom ops & planning') return null;
+  var matches = activeTemplates().filter(function(t){ return calendarTemplateKey(t.name) === key; });
+  return matches.length === 1 ? matches[0] : null;
 }
 function normTask(x){ return String(x || '').trim().toLowerCase().replace(/\s+/g, ' '); }
 /* "Add the N template tasks": only when a template matches and none of its tasks are on the card yet */
